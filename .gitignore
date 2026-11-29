@@ -1,0 +1,22 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Firebase & service account secrets (NEVER commit!)
+app/google-services.json
+app/google-services*.json
+firebase/scripts/service-account.json
+firebase/scripts/*service-account*.json
+firebase/.firebase/
+firebase/functions/node_modules/
+firebase/scripts/node_modules/
+.env
+*.keystore
+*.jks

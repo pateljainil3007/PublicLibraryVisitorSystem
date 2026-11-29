@@ -1,0 +1,9 @@
+{
+  "name": "public-library-admin-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trusted server-side Firebase Admin SDK scripts for bootstrapping the first admin and managing sample data.",
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Public Library Manager</string>
+    <string name="library_subtitle">Public Library Circulation &amp; Records</string>
+
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_visitors">Visitors</string>
+    <string name="nav_books">Books</string>
+    <string name="nav_loans">Loans</string>
+    <string name="nav_reports">Reports</string>
+
+    <string name="action_sign_in">Sign In</string>
+    <string name="action_register">Create Staff Account</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_forgot_password">Forgot password?</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_admin_approvals">Admin Approvals</string>
+    <string name="action_lending_policy">Lending Policy</string>
+    <string name="action_sample_data">Sample Data</string>
+
+    <string name="firebase_not_configured_title">Firebase Setup Required</string>
+    <string name="firebase_not_configured_body">Place your Firebase project\'s google-services.json file into app/google-services.json and rebuild. See docs/FIREBASE_SETUP.md for complete instructions.</string>
+
+    <string name="pending_approval_notice">New staff accounts require one-time administrator approval before visitor, catalog, or lending records can be accessed.</string>
+    <string name="sample_banner_notice">Sample demonstration records are loaded. These records use fictional data and are clearly tagged [SAMPLE].</string>
+    <string name="purchase_price_disclaimer">Catalog purchase price is tracked for replacement reference only and is separate from estimated overdue charges.</string>
+</resources>
