@@ -1,8 +1,12 @@
 package com.library.publicmanager.ui.auth;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -45,6 +49,15 @@ public class AccessStatusActivity extends AppCompatActivity {
                 ? user.getDisplayName()
                 : "Library Staff Account");
         binding.tvStaffEmail.setText(user.getEmail() != null ? user.getEmail() : "");
+        binding.tvStaffUid.setText(user.getUid());
+        updateSetupNotice(user.getUid());
+
+        binding.btnCopyUid.setOnClickListener(v -> {
+            ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData clip = ClipData.newPlainText("UID", user.getUid());
+            clipboard.setPrimaryClip(clip);
+            Toast.makeText(this, "UID copied to clipboard", Toast.LENGTH_SHORT).show();
+        });
 
         binding.btnRefreshStatus.setOnClickListener(v -> refreshNow(user));
         binding.btnSignOutStatus.setOnClickListener(v -> {
@@ -53,6 +66,12 @@ public class AccessStatusActivity extends AppCompatActivity {
         });
 
         startListening(user);
+    }
+
+    private void updateSetupNotice(String uid) {
+        binding.tvFirstTimeSetupNotice.setText(
+                "An administrator can approve your request from Staff Approvals & Access. For the first administrator only, set role = \"admin\" and status = \"approved\" on Firestore document staffAccounts/" + uid + "."
+        );
     }
 
     private void startListening(FirebaseUser user) {
@@ -104,6 +123,12 @@ public class AccessStatusActivity extends AppCompatActivity {
         if (account.getEmail() != null && !account.getEmail().isEmpty()) {
             binding.tvStaffEmail.setText(account.getEmail());
         }
+        String uid = account.getUid() != null ? account.getUid() : authRepository.getCurrentUser() != null ? authRepository.getCurrentUser().getUid() : "";
+        if (!uid.isEmpty()) {
+            binding.tvStaffUid.setText(uid);
+            updateSetupNotice(uid);
+        }
+
         if (account.getReviewNote() != null && !account.getReviewNote().trim().isEmpty()) {
             binding.tvReviewNote.setText("Administrator note: " + account.getReviewNote());
             binding.tvReviewNote.setVisibility(View.VISIBLE);
@@ -130,10 +155,9 @@ public class AccessStatusActivity extends AppCompatActivity {
                     "ACCESS REVOKED",
                     R.color.status_error_bg,
                     R.color.status_error_fg);
-            binding.tvStatusTitle.setText("Library Access Revoked");
+            binding.tvStatusTitle.setText("Access Revoked");
             binding.tvStatusMessage.setText(
-                    "An administrator has revoked your access to library records. "
-                            + "Please contact a library administrator if you believe access should be restored.");
+                    "An administrator has revoked your access to library records. Contact a library administrator if you believe this was a mistake.");
         } else if (state == AuthorizationEvaluator.AccessState.REJECTED) {
             UiFormatters.styleBadge(
                     binding.tvStatusBadge,
@@ -142,19 +166,16 @@ public class AccessStatusActivity extends AppCompatActivity {
                     R.color.status_error_fg);
             binding.tvStatusTitle.setText("Access Request Declined");
             binding.tvStatusMessage.setText(
-                    "Your staff access request was declined by an administrator. "
-                            + "Contact your library supervisor if your account should be reconsidered.");
+                    "An administrator declined your request to access library records. Contact a library administrator if you need your request reviewed.");
         } else {
             UiFormatters.styleBadge(
                     binding.tvStatusBadge,
-                    "PENDING APPROVAL",
+                    "Pending Approval",
                     R.color.status_warning_bg,
                     R.color.status_warning_fg);
-            binding.tvStatusTitle.setText("Pending Administrator Approval");
+            binding.tvStatusTitle.setText("Authorization Required");
             binding.tvStatusMessage.setText(
-                    "Your staff account has been registered, but you cannot view or manage visitor, "
-                            + "book, or loan records until a library administrator approves your account.\n\n"
-                            + "Approval is one-time: once approved, this screen will unlock automatically.");
+                    "Your account is signed in, but an administrator must authorize your access before you can view or manage customer records.");
         }
     }
 

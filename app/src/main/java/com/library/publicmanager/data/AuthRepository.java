@@ -2,6 +2,7 @@ package com.library.publicmanager.data;
 
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
 import com.google.firebase.firestore.DocumentReference;
@@ -77,8 +78,13 @@ public class AuthRepository {
                     user.updateProfile(profileUpdate)
                             .addOnCompleteListener(task -> createPendingStaffProfile(user, trimmedName, callback));
                 })
-                .addOnFailureListener(e ->
-                        callback.onError(ErrorMapper.map(e, "Failed to register staff account.")));
+                .addOnFailureListener(e -> {
+                    if (isEmailAlreadyInUse(e)) {
+                        signIn(trimmedEmail, password, callback);
+                        return;
+                    }
+                    callback.onError(ErrorMapper.map(e, "Failed to register staff account."));
+                });
     }
 
     public void loadOrCreateStaffAccount(
@@ -204,5 +210,10 @@ public class AuthRepository {
             return email.substring(0, atIndex);
         }
         return "Library Staff";
+    }
+
+    private boolean isEmailAlreadyInUse(Exception error) {
+        return error instanceof FirebaseAuthException
+                && "ERROR_EMAIL_ALREADY_IN_USE".equals(((FirebaseAuthException) error).getErrorCode());
     }
 }

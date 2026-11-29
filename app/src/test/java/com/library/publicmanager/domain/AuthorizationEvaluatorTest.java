@@ -25,6 +25,8 @@ public class AuthorizationEvaluatorTest {
     public void evaluate_pendingAndRejectedAndRevokedHaveNoLibraryAccess() {
         StaffAccount pending = new StaffAccount("u1", "S1", "s1@example.org",
                 StaffAccount.ROLE_STAFF, StaffAccount.STATUS_PENDING);
+        StaffAccount pendingAdmin = new StaffAccount("u4", "A2", "a2@example.org",
+                StaffAccount.ROLE_ADMIN, StaffAccount.STATUS_PENDING);
         StaffAccount rejected = new StaffAccount("u2", "S2", "s2@example.org",
                 StaffAccount.ROLE_STAFF, StaffAccount.STATUS_REJECTED);
         StaffAccount revokedAdmin = new StaffAccount("u3", "A1", "a1@example.org",
@@ -32,10 +34,13 @@ public class AuthorizationEvaluatorTest {
 
         assertEquals(AuthorizationEvaluator.AccessState.PENDING_APPROVAL, AuthorizationEvaluator.evaluate(true, null));
         assertEquals(AuthorizationEvaluator.AccessState.PENDING_APPROVAL, AuthorizationEvaluator.evaluate(true, pending));
+        assertEquals(AuthorizationEvaluator.AccessState.PENDING_APPROVAL, AuthorizationEvaluator.evaluate(true, pendingAdmin));
         assertEquals(AuthorizationEvaluator.AccessState.REJECTED, AuthorizationEvaluator.evaluate(true, rejected));
         assertEquals(AuthorizationEvaluator.AccessState.REVOKED, AuthorizationEvaluator.evaluate(true, revokedAdmin));
 
         assertFalse(AuthorizationEvaluator.hasLibraryDataAccess(AuthorizationEvaluator.evaluate(true, pending)));
+        assertFalse(AuthorizationEvaluator.hasLibraryDataAccess(AuthorizationEvaluator.evaluate(true, pendingAdmin)));
+        assertFalse(AuthorizationEvaluator.hasAdminAccess(AuthorizationEvaluator.evaluate(true, pendingAdmin)));
         assertFalse(AuthorizationEvaluator.hasLibraryDataAccess(AuthorizationEvaluator.evaluate(true, rejected)));
         assertFalse(AuthorizationEvaluator.hasLibraryDataAccess(AuthorizationEvaluator.evaluate(true, revokedAdmin)));
         assertFalse(AuthorizationEvaluator.hasAdminAccess(AuthorizationEvaluator.evaluate(true, revokedAdmin)));
