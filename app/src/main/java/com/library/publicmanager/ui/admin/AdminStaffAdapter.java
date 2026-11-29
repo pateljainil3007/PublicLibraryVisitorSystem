@@ -9,26 +9,20 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.library.publicmanager.R;
 import com.library.publicmanager.data.model.StaffAccount;
+import com.library.publicmanager.data.model.UserRole;
 import com.library.publicmanager.databinding.ItemStaffAccountBinding;
 import com.library.publicmanager.ui.common.UiFormatters;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
- * RecyclerView adapter displaying staff accounts and admin approval/revocation controls.
+ * RecyclerView adapter displaying registered users, their role badge, and the Change Role button.
  */
 public class AdminStaffAdapter extends RecyclerView.Adapter<AdminStaffAdapter.StaffViewHolder> {
 
     public interface StaffActionListener {
-        void onApprove(StaffAccount account, String targetRole);
-
-        void onReject(StaffAccount account);
-
-        void onRevoke(StaffAccount account);
-
-        void onToggleRole(StaffAccount account, String newRole);
+        void onChangeRoleClicked(StaffAccount account);
     }
 
     private final List<StaffAccount> items = new ArrayList<>();
@@ -78,98 +72,41 @@ public class AdminStaffAdapter extends RecyclerView.Adapter<AdminStaffAdapter.St
         }
 
         void bind(StaffAccount account) {
-            binding.tvStaffName.setText(account.getDisplayName() != null ? account.getDisplayName() : "Unnamed Staff");
+            String displayName = (account.getDisplayName() != null && !account.getDisplayName().trim().isEmpty())
+                    ? account.getDisplayName()
+                    : "—";
+            binding.tvStaffName.setText(displayName);
             binding.tvStaffEmail.setText(account.getEmail() != null ? account.getEmail() : "");
 
-            boolean isAdminRole = StaffAccount.ROLE_ADMIN.equals(account.getRole());
-            UiFormatters.styleBadge(
-                    binding.tvRoleBadge,
-                    isAdminRole ? "ADMIN" : "STAFF",
-                    isAdminRole ? R.color.status_info_bg : R.color.status_neutral_bg,
-                    isAdminRole ? R.color.status_info_fg : R.color.status_neutral_fg);
-
-            String status = account.getStatus() != null ? account.getStatus() : StaffAccount.STATUS_PENDING;
-            switch (status) {
-                case StaffAccount.STATUS_APPROVED:
-                    UiFormatters.styleBadge(binding.tvStatusBadge, "APPROVED",
+            UserRole role = account.getUserRole();
+            switch (role) {
+                case ADMIN:
+                    UiFormatters.styleBadge(binding.tvRoleBadge, role.getBadgeText(),
+                            R.color.status_info_bg, R.color.status_info_fg);
+                    break;
+                case STAFF:
+                    UiFormatters.styleBadge(binding.tvRoleBadge, role.getBadgeText(),
                             R.color.status_success_bg, R.color.status_success_fg);
                     break;
-                case StaffAccount.STATUS_REVOKED:
-                    UiFormatters.styleBadge(binding.tvStatusBadge, "REVOKED",
+                case REVOKED:
+                    UiFormatters.styleBadge(binding.tvRoleBadge, role.getBadgeText(),
                             R.color.status_error_bg, R.color.status_error_fg);
                     break;
-                case StaffAccount.STATUS_REJECTED:
-                    UiFormatters.styleBadge(binding.tvStatusBadge, "REJECTED",
-                            R.color.status_error_bg, R.color.status_error_fg);
-                    break;
+                case PENDING:
                 default:
-                    UiFormatters.styleBadge(binding.tvStatusBadge, "PENDING",
+                    UiFormatters.styleBadge(binding.tvRoleBadge, role.getBadgeText(),
                             R.color.status_warning_bg, R.color.status_warning_fg);
                     break;
             }
 
-            StringBuilder meta = new StringBuilder("Registered: ")
-                    .append(UiFormatters.formatTimestamp(account.getCreatedAt()));
-            if (account.getReviewedAt() != null) {
-                meta.append(" • Reviewed: ")
-                        .append(UiFormatters.formatTimestamp(account.getReviewedAt()));
-                if (account.getReviewedByEmail() != null) {
-                    meta.append(" by ").append(account.getReviewedByEmail());
-                }
-            }
-            binding.tvStaffMeta.setText(meta.toString());
-
-            if (account.getReviewNote() != null && !account.getReviewNote().trim().isEmpty()) {
-                binding.tvReviewNote.setText("Note: " + account.getReviewNote());
-                binding.tvReviewNote.setVisibility(View.VISIBLE);
-            } else {
-                binding.tvReviewNote.setVisibility(View.GONE);
-            }
-
             boolean isSelf = currentAdminUid != null && currentAdminUid.equals(account.getUid());
-            if (isSelf) {
-                binding.layoutActions.setVisibility(View.GONE);
-                binding.tvSelfAccountNote.setVisibility(View.VISIBLE);
-                return;
-            }
-
-            binding.layoutActions.setVisibility(View.VISIBLE);
-            binding.tvSelfAccountNote.setVisibility(View.GONE);
-
-            if (StaffAccount.STATUS_PENDING.equals(status)) {
-                binding.btnPrimaryAction.setText("Approve Staff");
-                binding.btnPrimaryAction.setOnClickListener(v -> listener.onApprove(account, StaffAccount.ROLE_STAFF));
-
-                binding.btnRoleAction.setVisibility(View.VISIBLE);
-                binding.btnRoleAction.setText("Approve Admin");
-                binding.btnRoleAction.setOnClickListener(v -> listener.onApprove(account, StaffAccount.ROLE_ADMIN));
-
-                binding.btnSecondaryAction.setVisibility(View.VISIBLE);
-                binding.btnSecondaryAction.setText("Reject");
-                binding.btnSecondaryAction.setOnClickListener(v -> listener.onReject(account));
-            } else if (StaffAccount.STATUS_APPROVED.equals(status)) {
-                binding.btnPrimaryAction.setText("Revoke Access");
-                binding.btnPrimaryAction.setOnClickListener(v -> listener.onRevoke(account));
-
-                binding.btnRoleAction.setVisibility(View.VISIBLE);
-                String targetRole = isAdminRole ? StaffAccount.ROLE_STAFF : StaffAccount.ROLE_ADMIN;
-                binding.btnRoleAction.setText(isAdminRole ? "Set Staff" : "Set Admin");
-                binding.btnRoleAction.setOnClickListener(v -> listener.onToggleRole(account, targetRole));
-
-                binding.btnSecondaryAction.setVisibility(View.GONE);
-            } else {
-                // Revoked or Rejected -> allow re-approval
-                binding.btnPrimaryAction.setText(String.format(Locale.US, "Re-Approve (%s)",
-                        isAdminRole ? "Admin" : "Staff"));
-                binding.btnPrimaryAction.setOnClickListener(v ->
-                        listener.onApprove(account, isAdminRole ? StaffAccount.ROLE_ADMIN : StaffAccount.ROLE_STAFF));
-
-                binding.btnRoleAction.setVisibility(View.VISIBLE);
-                binding.btnRoleAction.setText("Approve Staff");
-                binding.btnRoleAction.setOnClickListener(v -> listener.onApprove(account, StaffAccount.ROLE_STAFF));
-
-                binding.btnSecondaryAction.setVisibility(View.GONE);
-            }
+            binding.tvYouTag.setVisibility(isSelf ? View.VISIBLE : View.GONE);
+            binding.btnChangeRole.setVisibility(isSelf ? View.GONE : View.VISIBLE);
+            binding.btnChangeRole.setOnClickListener(v -> {
+                if (!isSelf && listener != null) {
+                    listener.onChangeRoleClicked(account);
+                }
+            });
         }
     }
 }

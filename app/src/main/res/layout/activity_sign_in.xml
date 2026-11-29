@@ -113,7 +113,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Register Staff" />
+                            android:text="Create Account" />
                     </com.google.android.material.button.MaterialButtonToggleGroup>
 
                     <TextView
@@ -133,7 +133,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:hint="Staff Full Name"
+                        android:hint="Full Name"
                         android:visibility="gone">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -149,7 +149,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:hint="Staff Email">
+                        android:hint="Work Email">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etEmail"
@@ -241,15 +241,6 @@
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center"
-                android:text="Authorized library personnel only. Visitor and catalog data is protected by Firebase Security Rules."
-                android:textColor="@color/text_muted"
-                android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

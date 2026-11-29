@@ -14,6 +14,7 @@ import com.library.publicmanager.data.model.DashboardStats;
 import com.library.publicmanager.data.model.LendingConfig;
 import com.library.publicmanager.data.model.Loan;
 import com.library.publicmanager.data.model.StaffAccount;
+import com.library.publicmanager.data.model.UserRole;
 import com.library.publicmanager.data.model.Visitor;
 import com.library.publicmanager.domain.LoanCalculator;
 
@@ -164,12 +165,12 @@ public class LibraryViewModel extends ViewModel {
         if (adminStaffReg != null) {
             return;
         }
-        adminStaffReg = adminRepository.observeAllStaffAccounts(new AdminRepository.StaffListListener() {
+        adminStaffReg = adminRepository.observeAllUsers(new AdminRepository.StaffListListener() {
             @Override
             public void onStaffListChanged(List<StaffAccount> accounts) {
                 int pending = 0;
                 for (StaffAccount account : accounts) {
-                    if (StaffAccount.STATUS_PENDING.equals(account.getStatus())) {
+                    if (account.getUserRole() == UserRole.PENDING) {
                         pending++;
                     }
                 }

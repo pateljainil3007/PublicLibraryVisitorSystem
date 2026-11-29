@@ -6,6 +6,7 @@ import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FirebaseFirestoreException;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QuerySnapshot;
@@ -14,6 +15,7 @@ import com.library.publicmanager.data.model.Book;
 import com.library.publicmanager.data.model.LendingConfig;
 import com.library.publicmanager.data.model.Loan;
 import com.library.publicmanager.data.model.StaffAccount;
+import com.library.publicmanager.data.model.UserRole;
 import com.library.publicmanager.data.model.Visitor;
 import com.library.publicmanager.domain.AuthorizationEvaluator;
 import com.library.publicmanager.domain.InputValidators;
@@ -28,7 +30,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Administrator-only operations: staff approval/role updates, lending configuration,
+ * Administrator-only operations: user role management, lending configuration,
  * and idempotent demonstration sample data loading/removal.
  * Backend authorization is enforced via Firestore Security Rules.
  */
@@ -112,12 +114,16 @@ public class AdminRepository {
         this.firestore = firestore;
     }
 
-    public ListenerRegistration observeAllStaffAccounts(StaffListListener listener) {
-        return firestore.collection(FirestoreCollections.STAFF_ACCOUNTS)
+    public ListenerRegistration observeAllUsers(StaffListListener listener) {
+        return firestore.collection(FirestoreCollections.USERS)
                 .orderBy("createdAt", Query.Direction.DESCENDING)
                 .addSnapshotListener((snapshot, error) -> {
                     if (error != null) {
-                        listener.onError(ErrorMapper.map(error, "Failed to load staff accounts."));
+                        if (error.getCode() == FirebaseFirestoreException.Code.PERMISSION_DENIED) {
+                            listener.onError("Permission denied. Admin privileges are required to view or manage users.");
+                        } else {
+                            listener.onError(ErrorMapper.map(error, "Unable to load users."));
+                        }
                         return;
                     }
                     List<StaffAccount> list = new ArrayList<>();
@@ -125,7 +131,7 @@ public class AdminRepository {
                         for (DocumentSnapshot doc : snapshot.getDocuments()) {
                             StaffAccount account = doc.toObject(StaffAccount.class);
                             if (account != null) {
-                                if (account.getUid() == null) {
+                                if (account.getUid() == null || account.getUid().isEmpty()) {
                                     account.setUid(doc.getId());
                                 }
                                 list.add(account);
@@ -136,43 +142,34 @@ public class AdminRepository {
                 });
     }
 
-    public void updateStaffAccess(
+    public void updateUserRole(
             StaffAccount actingAdmin,
             StaffAccount targetAccount,
-            String newStatus,
-            String newRole,
-            String reviewNote,
+            UserRole newRole,
             ResultCallback<Void> callback) {
         if (actingAdmin == null || !actingAdmin.isAdmin()) {
-            callback.onError("Only approved administrators can change staff permissions.");
+            callback.onError("Admin privileges are required to update user roles.");
             return;
         }
-        AuthorizationEvaluator.ValidationResult check = AuthorizationEvaluator.validateAdminAccountChange(
+        AuthorizationEvaluator.ValidationResult check = AuthorizationEvaluator.validateAdminRoleChange(
                 actingAdmin.getUid(),
                 targetAccount,
-                newStatus,
                 newRole);
         if (!check.isValid()) {
             callback.onError(check.getErrorMessage());
             return;
         }
 
-        Timestamp now = Timestamp.now();
         Map<String, Object> updates = new HashMap<>();
-        updates.put("status", newStatus);
-        updates.put("role", newRole);
-        updates.put("reviewedByUid", actingAdmin.getUid());
-        updates.put("reviewedByEmail", actingAdmin.getEmail());
-        updates.put("reviewNote", InputValidators.safeTrim(reviewNote).isEmpty() ? null : InputValidators.safeTrim(reviewNote));
-        updates.put("reviewedAt", now);
-        updates.put("updatedAt", now);
+        updates.put("role", newRole.getValue());
+        updates.put("updatedAt", Timestamp.now());
 
-        firestore.collection(FirestoreCollections.STAFF_ACCOUNTS)
+        firestore.collection(FirestoreCollections.USERS)
                 .document(targetAccount.getUid())
                 .update(updates)
                 .addOnSuccessListener(unused -> callback.onSuccess(null))
                 .addOnFailureListener(e ->
-                        callback.onError(ErrorMapper.map(e, "Failed to update staff account status.")));
+                        callback.onError(ErrorMapper.map(e, "Failed to update role.")));
     }
 
     public void fetchLendingConfig(ResultCallback<LendingConfig> callback) {
@@ -226,8 +223,6 @@ public class AdminRepository {
 
             @Override
             public void onError(String message) {
-                // Fall back to default config if settings doc isn't readable yet, or propagate?
-                // Propagate real permission/network failures so errors are never hidden.
                 callback.onError(message);
             }
         });

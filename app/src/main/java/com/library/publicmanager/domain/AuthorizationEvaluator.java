@@ -1,10 +1,11 @@
 package com.library.publicmanager.domain;
 
 import com.library.publicmanager.data.model.StaffAccount;
+import com.library.publicmanager.data.model.UserRole;
 
 /**
- * Pure authorization evaluation and transition checks for staff accounts.
- * Note: UI routing mirrors these checks for usability, while Firestore Security Rules
+ * Pure authorization evaluation and role-transition checks for staff accounts.
+ * Mirrors {@code users/{uid}.role} semantics while Firestore Security Rules
  * enforce all permissions authoritatively on the backend.
  */
 public final class AuthorizationEvaluator {
@@ -12,7 +13,6 @@ public final class AuthorizationEvaluator {
     public enum AccessState {
         UNAUTHENTICATED,
         PENDING_APPROVAL,
-        REJECTED,
         REVOKED,
         APPROVED_STAFF,
         APPROVED_ADMIN
@@ -28,23 +28,21 @@ public final class AuthorizationEvaluator {
         if (!isAuthenticated) {
             return AccessState.UNAUTHENTICATED;
         }
-        if (account == null || account.getStatus() == null) {
+        if (account == null) {
             return AccessState.PENDING_APPROVAL;
         }
-        String status = account.getStatus();
-        if (StaffAccount.STATUS_APPROVED.equals(status)) {
-            if (StaffAccount.ROLE_ADMIN.equals(account.getRole())) {
+        UserRole role = account.getUserRole();
+        switch (role) {
+            case ADMIN:
                 return AccessState.APPROVED_ADMIN;
-            }
-            return AccessState.APPROVED_STAFF;
+            case STAFF:
+                return AccessState.APPROVED_STAFF;
+            case REVOKED:
+                return AccessState.REVOKED;
+            case PENDING:
+            default:
+                return AccessState.PENDING_APPROVAL;
         }
-        if (StaffAccount.STATUS_REJECTED.equals(status)) {
-            return AccessState.REJECTED;
-        }
-        if (StaffAccount.STATUS_REVOKED.equals(status)) {
-            return AccessState.REVOKED;
-        }
-        return AccessState.PENDING_APPROVAL;
     }
 
     public static boolean hasLibraryDataAccess(AccessState state) {
@@ -59,37 +57,23 @@ public final class AuthorizationEvaluator {
      * Prevents an administrator from revoking or demoting their own account in the client UI,
      * reducing the risk of leaving the library without any active administrator.
      */
-    public static ValidationResult validateAdminAccountChange(
+    public static ValidationResult validateAdminRoleChange(
             String actingAdminUid,
             StaffAccount targetAccount,
-            String newStatus,
-            String newRole) {
+            UserRole newRole) {
         if (actingAdminUid == null || actingAdminUid.trim().isEmpty()) {
             return ValidationResult.error("Signed-in administrator identity is missing.");
         }
         if (targetAccount == null || targetAccount.getUid() == null) {
-            return ValidationResult.error("Target staff account is missing.");
+            return ValidationResult.error("Target user account is missing.");
         }
         if (actingAdminUid.equals(targetAccount.getUid())) {
-            return ValidationResult.error("Administrators cannot modify their own role or approval status.");
+            return ValidationResult.error("Administrators cannot modify their own role.");
         }
-        if (!isValidRole(newRole)) {
-            return ValidationResult.error("Unsupported staff role.");
-        }
-        if (!isValidReviewTargetStatus(newStatus)) {
-            return ValidationResult.error("Unsupported target status.");
+        if (newRole == null) {
+            return ValidationResult.error("Select a valid role.");
         }
         return ValidationResult.valid();
-    }
-
-    public static boolean isValidRole(String role) {
-        return StaffAccount.ROLE_STAFF.equals(role) || StaffAccount.ROLE_ADMIN.equals(role);
-    }
-
-    public static boolean isValidReviewTargetStatus(String status) {
-        return StaffAccount.STATUS_APPROVED.equals(status)
-                || StaffAccount.STATUS_REJECTED.equals(status)
-                || StaffAccount.STATUS_REVOKED.equals(status);
     }
 
     public static final class ValidationResult {

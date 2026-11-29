@@ -16,14 +16,15 @@ import com.library.publicmanager.R;
 import com.library.publicmanager.data.AuthRepository;
 import com.library.publicmanager.data.ResultCallback;
 import com.library.publicmanager.data.model.StaffAccount;
+import com.library.publicmanager.data.model.UserRole;
 import com.library.publicmanager.databinding.ActivityAccessStatusBinding;
 import com.library.publicmanager.domain.AuthorizationEvaluator;
 import com.library.publicmanager.ui.common.UiFormatters;
 import com.library.publicmanager.ui.main.MainActivity;
 
 /**
- * Shown whenever a signed-in user is awaiting administrator approval or has had access rejected/revoked.
- * Observes {@code staffAccounts/{uid}} in real time and transitions to {@link MainActivity} once approved.
+ * Shown whenever a signed-in user is in {@code pending} or {@code revoked} role.
+ * Observes {@code users/{uid}} in real time and transitions to {@link MainActivity} once approved.
  */
 public class AccessStatusActivity extends AppCompatActivity {
 
@@ -31,6 +32,7 @@ public class AccessStatusActivity extends AppCompatActivity {
     private AuthRepository authRepository;
     private ListenerRegistration statusRegistration;
     private boolean navigatedToMain = false;
+    private String currentUid = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,20 +47,15 @@ public class AccessStatusActivity extends AppCompatActivity {
             return;
         }
 
-        binding.tvStaffName.setText(user.getDisplayName() != null && !user.getDisplayName().isEmpty()
-                ? user.getDisplayName()
-                : "Library Staff Account");
-        binding.tvStaffEmail.setText(user.getEmail() != null ? user.getEmail() : "");
-        binding.tvStaffUid.setText(user.getUid());
-        updateSetupNotice(user.getUid());
+        currentUid = user.getUid();
+        StaffAccount initial = new StaffAccount(
+                currentUid,
+                user.getDisplayName() != null ? user.getDisplayName() : "",
+                user.getEmail() != null ? user.getEmail() : "",
+                UserRole.PENDING);
+        renderStatus(initial);
 
-        binding.btnCopyUid.setOnClickListener(v -> {
-            ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            ClipData clip = ClipData.newPlainText("UID", user.getUid());
-            clipboard.setPrimaryClip(clip);
-            Toast.makeText(this, "UID copied to clipboard", Toast.LENGTH_SHORT).show();
-        });
-
+        binding.btnCopyUid.setOnClickListener(v -> copyUidToClipboard());
         binding.btnRefreshStatus.setOnClickListener(v -> refreshNow(user));
         binding.btnSignOutStatus.setOnClickListener(v -> {
             authRepository.signOut();
@@ -68,10 +65,12 @@ public class AccessStatusActivity extends AppCompatActivity {
         startListening(user);
     }
 
-    private void updateSetupNotice(String uid) {
-        binding.tvFirstTimeSetupNotice.setText(
-                "An administrator can approve your request from Staff Approvals & Access. For the first administrator only, set role = \"admin\" and status = \"approved\" on Firestore document staffAccounts/" + uid + "."
-        );
+    private void copyUidToClipboard() {
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard != null) {
+            clipboard.setPrimaryClip(ClipData.newPlainText("User UID", currentUid));
+            Toast.makeText(this, "User UID copied", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void startListening(FirebaseUser user) {
@@ -117,24 +116,18 @@ public class AccessStatusActivity extends AppCompatActivity {
     }
 
     private void renderStatus(StaffAccount account) {
-        if (account.getDisplayName() != null && !account.getDisplayName().isEmpty()) {
-            binding.tvStaffName.setText(account.getDisplayName());
-        }
-        if (account.getEmail() != null && !account.getEmail().isEmpty()) {
-            binding.tvStaffEmail.setText(account.getEmail());
-        }
-        String uid = account.getUid() != null ? account.getUid() : authRepository.getCurrentUser() != null ? authRepository.getCurrentUser().getUid() : "";
-        if (!uid.isEmpty()) {
-            binding.tvStaffUid.setText(uid);
-            updateSetupNotice(uid);
-        }
+        String name = (account.getDisplayName() != null && !account.getDisplayName().isEmpty())
+                ? account.getDisplayName()
+                : "—";
+        String email = account.getEmail() != null ? account.getEmail() : "";
+        String uid = (account.getUid() != null && !account.getUid().isEmpty()) ? account.getUid() : currentUid;
+        currentUid = uid;
 
-        if (account.getReviewNote() != null && !account.getReviewNote().trim().isEmpty()) {
-            binding.tvReviewNote.setText("Administrator note: " + account.getReviewNote());
-            binding.tvReviewNote.setVisibility(View.VISIBLE);
-        } else {
-            binding.tvReviewNote.setVisibility(View.GONE);
-        }
+        UserRole role = account.getUserRole();
+        binding.tvStaffName.setText("Name: " + name);
+        binding.tvStaffEmail.setText("Email: " + email);
+        binding.tvAccountStatusLine.setText("Status: " + role.getLabel());
+        binding.tvAccountUid.setText("UID: " + uid);
 
         AuthorizationEvaluator.AccessState state = AuthorizationEvaluator.evaluate(true, account);
         if (AuthorizationEvaluator.hasLibraryDataAccess(state)) {
@@ -152,30 +145,27 @@ public class AccessStatusActivity extends AppCompatActivity {
         if (state == AuthorizationEvaluator.AccessState.REVOKED) {
             UiFormatters.styleBadge(
                     binding.tvStatusBadge,
-                    "ACCESS REVOKED",
+                    UserRole.REVOKED.getBadgeText(),
                     R.color.status_error_bg,
                     R.color.status_error_fg);
             binding.tvStatusTitle.setText("Access Revoked");
             binding.tvStatusMessage.setText(
-                    "An administrator has revoked your access to library records. Contact a library administrator if you believe this was a mistake.");
-        } else if (state == AuthorizationEvaluator.AccessState.REJECTED) {
-            UiFormatters.styleBadge(
-                    binding.tvStatusBadge,
-                    "REQUEST DECLINED",
-                    R.color.status_error_bg,
-                    R.color.status_error_fg);
-            binding.tvStatusTitle.setText("Access Request Declined");
-            binding.tvStatusMessage.setText(
-                    "An administrator declined your request to access library records. Contact a library administrator if you need your request reviewed.");
+                    "Your account access to library records has been revoked. Contact an administrator if this is unexpected.");
+            binding.cardFirstTimeSetup.setVisibility(View.GONE);
         } else {
             UiFormatters.styleBadge(
                     binding.tvStatusBadge,
-                    "Pending Approval",
+                    UserRole.PENDING.getBadgeText(),
                     R.color.status_warning_bg,
                     R.color.status_warning_fg);
             binding.tvStatusTitle.setText("Authorization Required");
             binding.tvStatusMessage.setText(
-                    "Your account is signed in, but an administrator must authorize your access before you can view or manage customer records.");
+                    "Your account is signed in, but an administrator must authorize your access before you can view or manage library records.");
+            binding.tvFirstTimeSetup.setText(
+                    "First-time setup: An admin can approve you from the User Management screen, "
+                            + "or for the initial admin, set role = \"admin\" on Firestore document users/"
+                            + uid + ".");
+            binding.cardFirstTimeSetup.setVisibility(View.VISIBLE);
         }
     }
 

@@ -117,9 +117,9 @@ public class DashboardFragment extends Fragment implements LoanAdapter.LoanActio
             int pending = count != null ? count : 0;
             if (pending > 0) {
                 binding.btnAdminApprovals.setText(
-                        String.format(Locale.US, "Staff Approvals & Roles (%d pending)", pending));
+                        String.format(Locale.US, "User Management (%d pending)", pending));
             } else {
-                binding.btnAdminApprovals.setText("Staff Approvals & Roles");
+                binding.btnAdminApprovals.setText("User Management");
             }
         });
 

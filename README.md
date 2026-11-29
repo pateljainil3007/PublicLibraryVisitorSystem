@@ -9,15 +9,15 @@ A native Java + XML Android application for managing public library visitors, ca
 
 ## Project Structure
 - `app/` — Android application (`com.library.publicmanager`)
-  - `data/model/` — `StaffAccount`, `Visitor`, `Book`, `Loan`, `LendingConfig`, `DashboardStats`
+  - `data/model/` — `UserRole`, `StaffAccount` (`users/{uid}`), `Visitor`, `Book`, `Loan`, `LendingConfig`, `DashboardStats`
   - `data/` — `AuthRepository`, `LibraryRepository`, `AdminRepository`, `ErrorMapper`, `FirebaseConfigHelper`
   - `domain/` — `AuthorizationEvaluator`, `InputValidators`, `LoanCalculator`, `InventoryRules`, `SampleDataFactory`
-  - `ui/` — Activities, Fragments, and RecyclerView Adapters for Sign-In, Access Status, Dashboard, Visitors, Books, Loans, Reports, and Admin Management
+  - `ui/` — Activities, Fragments, and RecyclerView Adapters for Sign-In/Create Account, Authorization Required/Access Revoked (with Copy UID), User Management (search + Change Role picker), Dashboard, Visitors, Books, Loans, and Reports
 - `app/src/test/` — JUnit 4 unit tests covering validation, authorization rules, overdue calculations, inventory transitions, and sample data integrity
 - `firebase/`
   - `firestore.rules` — Authoritative backend security rules
   - `firestore.indexes.json` — Firestore index definitions
-  - `functions/index.js` — Optional Cloud Function syncing custom claims & revoking refresh tokens
+  - `functions/index.js` — Optional Cloud Function syncing `users/{uid}.role` to custom claims & revoking refresh tokens
   - `scripts/` — `bootstrap-admin.js`, `seed-sample-data.js`, `remove-sample-data.js`
 - `docs/`
   - [FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md) — Complete Firebase project setup, first-admin provisioning, and sample-data guide
@@ -26,7 +26,7 @@ A native Java + XML Android application for managing public library visitors, ca
 
 ## Building and Running
 1. **Add Firebase configuration:** Place your Firebase project's `google-services.json` (for package `com.library.publicmanager`) into `app/google-services.json` (see [docs/FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md)).
-   - *Note:* If `app/google-services.json` is not yet present, the project still compiles and runs tests locally, and the sign-in screen shows a setup notice instead of crashing.
+   - *Note:* If `app/google-services.json` is not yet present, the project still compiles and runs tests locally, and the sign-in screen shows a Firebase setup checklist instead of crashing.
 2. **Build the debug APK:**
    - Windows: `.\gradlew.bat assembleDebug`
    - macOS/Linux: `./gradlew assembleDebug`
@@ -37,5 +37,5 @@ A native Java + XML Android application for managing public library visitors, ca
 
 ## First Admin & Sample Data Quick Reference
 - **Deploy rules:** `cd firebase && firebase deploy --only firestore:rules,firestore:indexes`
-- **Bootstrap first admin:** Run `firebase/scripts/bootstrap-admin.js` with a Firebase service account JSON (or promote the first account in Firebase Console -> Firestore `staffAccounts/{uid}`).
+- **Bootstrap first admin:** Run `firebase/scripts/bootstrap-admin.js` with a Firebase service account JSON (or set `role = "admin"` on `users/<UID>` in Firebase Console -> Firestore).
 - **Load/remove sample data:** Signed-in admins can use **Dashboard -> Sample Data** in the app, or run `firebase/scripts/seed-sample-data.js` / `remove-sample-data.js`.

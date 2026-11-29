@@ -5,7 +5,7 @@ package com.library.publicmanager.data;
  */
 public final class FirestoreCollections {
 
-    public static final String STAFF_ACCOUNTS = "staffAccounts";
+    public static final String USERS = "users";
     public static final String VISITORS = "visitors";
     public static final String BOOKS = "books";
     public static final String LOANS = "loans";

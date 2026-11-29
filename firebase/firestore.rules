@@ -3,40 +3,39 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // -------------------------------------------------------------------------
-    // Authentication & Staff Authorization Helpers
+    // Authentication & Staff Authorization Helpers (users/{uid})
     // -------------------------------------------------------------------------
 
     function isSignedIn() {
       return request.auth != null;
     }
 
-    function staffPath(uid) {
-      return /databases/$(database)/documents/staffAccounts/$(uid);
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
     }
 
-    function staffExists(uid) {
-      return exists(staffPath(uid));
+    function userExists(uid) {
+      return exists(userPath(uid));
     }
 
-    function currentStaffData() {
-      return get(staffPath(request.auth.uid)).data;
+    function currentUserRole() {
+      return get(userPath(request.auth.uid)).data.role;
     }
 
-    // Requires an approved staffAccounts document so revocation takes effect immediately
-    // on the server without waiting for cached ID tokens to expire.
+    // Requires a users/{uid} document whose role is 'staff' or 'admin',
+    // so revoking access (setting role = 'revoked') takes effect immediately.
     function isApprovedUser() {
       return isSignedIn()
-        && staffExists(request.auth.uid)
-        && currentStaffData().status == 'approved';
+        && userExists(request.auth.uid)
+        && currentUserRole() in ['staff', 'admin'];
     }
 
-    // Administrator check supports both Firestore role verification and optional
-    // Firebase Auth custom claims while still requiring non-revoked approved status.
+    // Administrator check requires an active 'admin' role on users/{uid}
+    // (optionally mirrored into custom claims by Cloud Functions or bootstrap script).
     function isApprovedAdmin() {
-      return isApprovedUser()
-        && (currentStaffData().role == 'admin'
-            || request.auth.token.role == 'admin'
-            || request.auth.token.admin == true);
+      return isSignedIn()
+        && userExists(request.auth.uid)
+        && currentUserRole() == 'admin';
     }
 
     // -------------------------------------------------------------------------
@@ -59,48 +58,38 @@ service cloud.firestore {
     // Collection Rules
     // -------------------------------------------------------------------------
 
-    match /staffAccounts/{uid} {
-      // Users can read only their own staff profile; approved admins can list/read all staff.
+    match /users/{uid} {
+      // Signed-in users can read their own profile; admins can list and read all users.
       allow read: if isSignedIn() && (request.auth.uid == uid || isApprovedAdmin());
 
-      // Self-registration: strictly forced to role == 'staff' and status == 'pending'.
-      // No client can ever self-register as 'admin' or 'approved'.
+      // Self-registration: strictly forced to role == 'pending'.
+      // No client can ever self-register as 'admin' or 'staff'.
       allow create: if isSignedIn()
         && request.auth.uid == uid
         && request.resource.data.keys().hasAll([
-             'uid', 'displayName', 'email', 'role', 'status', 'createdAt', 'updatedAt'
+             'uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt'
            ])
         && request.resource.data.keys().hasOnly([
-             'uid', 'displayName', 'email', 'role', 'status',
-             'reviewedByUid', 'reviewedByEmail', 'reviewNote',
-             'createdAt', 'updatedAt', 'reviewedAt'
+             'uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt'
            ])
         && request.resource.data.uid == uid
         && isNonEmptyString(request.resource.data.displayName, 120)
         && request.resource.data.email is string
         && (request.auth.token.email == null || request.resource.data.email.lower() == request.auth.token.email.lower())
-        && request.resource.data.role == 'staff'
-        && request.resource.data.status == 'pending'
-        && request.resource.data.reviewedByUid == null
-        && request.resource.data.reviewedByEmail == null
-        && request.resource.data.reviewedAt == null;
+        && request.resource.data.role == 'pending';
 
       // Updates:
-      // 1) Approved admin reviewing/updating another staff member's role or status.
-      // 2) Approved user updating only their own displayName/updatedAt.
+      // 1) Admin changing another user's role ('admin', 'staff', 'pending', or 'revoked').
+      // 2) Authorized user updating only their own displayName/updatedAt.
       allow update: if (
           isApprovedAdmin()
           && request.auth.uid != uid
           && (!('uid' in resource.data) || request.resource.data.uid == resource.data.uid)
           && (!('email' in resource.data) || request.resource.data.email == resource.data.email)
           && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
-          && request.resource.data.role in ['staff', 'admin']
-          && request.resource.data.status in ['pending', 'approved', 'rejected', 'revoked']
-          && request.resource.data.reviewedByUid == request.auth.uid
-          && (!('reviewNote' in request.resource.data) || isOptionalString(request.resource.data.reviewNote, 500))
+          && request.resource.data.role in ['admin', 'staff', 'pending', 'revoked']
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-               'status', 'role', 'reviewedByUid', 'reviewedByEmail',
-               'reviewNote', 'reviewedAt', 'updatedAt'
+               'role', 'updatedAt'
              ])
         ) || (
           isApprovedUser()
@@ -111,7 +100,7 @@ service cloud.firestore {
              ])
         );
 
-      // Retain staff audit records; reject or revoke instead of deleting.
+      // Retain user audit records; revoke instead of deleting.
       allow delete: if false;
     }
 
@@ -270,7 +259,7 @@ service cloud.firestore {
         && hasValidLoanShape(data)
         && data.sampleData == true
         && data.status in ['active', 'returned']
-        && ((data.status == 'active' && data.returnDate == null)
+        && ((data.status == 'active' && (!('returnDate' in data) || data.returnDate == null))
             || (data.status == 'returned' && isIsoDate(data.returnDate) && data.returnDate >= data.checkoutDate));
     }
 
@@ -291,7 +280,8 @@ service cloud.firestore {
         && isIsoDate(newData.returnDate)
         && newData.returnDate >= oldData.checkoutDate
         && newData.returnedByUid == request.auth.uid
-        && (newData.estimatedOverdueChargeAtReturn == null
+        && (!('estimatedOverdueChargeAtReturn' in newData)
+            || newData.estimatedOverdueChargeAtReturn == null
             || (newData.estimatedOverdueChargeAtReturn is number && newData.estimatedOverdueChargeAtReturn >= 0))
         && exists(bookPath)
         && getAfter(bookPath).data.availableCopies == get(bookPath).data.availableCopies + 1

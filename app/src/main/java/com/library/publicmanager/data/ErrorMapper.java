@@ -17,23 +17,24 @@ public final class ErrorMapper {
             return fallbackMessage;
         }
         if (error instanceof FirebaseNetworkException) {
-            return "Network connection unavailable. Check your internet connection and try again.";
+            return "Network error. Check your internet connection and try again.";
         }
         if (error instanceof FirebaseAuthException) {
             String code = ((FirebaseAuthException) error).getErrorCode();
             switch (code) {
                 case "ERROR_INVALID_EMAIL":
-                    return "The email address format is invalid.";
+                    return "Enter a valid email address.";
                 case "ERROR_USER_NOT_FOUND":
+                    return "No account found with that email address.";
                 case "ERROR_WRONG_PASSWORD":
                 case "ERROR_INVALID_CREDENTIAL":
-                    return "Invalid email or password. Please verify your credentials and try again.";
+                    return "Invalid email or password. Please check and try again.";
                 case "ERROR_USER_DISABLED":
                     return "This account has been disabled in Firebase Authentication.";
                 case "ERROR_EMAIL_ALREADY_IN_USE":
-                    return "An account with this email address already exists. Sign in instead.";
+                    return "An account with this email address already exists.";
                 case "ERROR_WEAK_PASSWORD":
-                    return "Password is too weak. Use at least 8 characters with letters and numbers.";
+                    return "Password is too weak. Use at least 6 characters.";
                 case "ERROR_TOO_MANY_REQUESTS":
                     return "Too many attempts. Please wait a moment before trying again.";
                 default:
@@ -44,7 +45,7 @@ public final class ErrorMapper {
             FirebaseFirestoreException.Code code = ((FirebaseFirestoreException) error).getCode();
             switch (code) {
                 case PERMISSION_DENIED:
-                    return "Permission denied by Firestore Security Rules. Verify that your staff account is approved and has the required role.";
+                    return "Permission denied by Firestore Security Rules. Verify your user authorization and role.";
                 case UNAVAILABLE:
                 case DEADLINE_EXCEEDED:
                     return "Unable to reach Cloud Firestore. Check your network connection and retry.";

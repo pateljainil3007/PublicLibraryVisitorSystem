@@ -36,13 +36,24 @@ public final class InputValidators {
         return null;
     }
 
+    public static String validateStaffFullName(String value) {
+        String trimmed = safeTrim(value);
+        if (trimmed.isEmpty()) {
+            return "Full name is required.";
+        }
+        if (trimmed.length() > 80) {
+            return "Full name must be 80 characters or fewer.";
+        }
+        return null;
+    }
+
     public static String validateEmail(String value) {
         String trimmed = safeTrim(value);
         if (trimmed.isEmpty()) {
             return "Email address is required.";
         }
         if (trimmed.length() > 160 || !EMAIL_PATTERN.matcher(trimmed).matches()) {
-            return "Enter a valid email address (for example, name@example.org).";
+            return "Enter a valid email address.";
         }
         return null;
     }
@@ -51,8 +62,8 @@ public final class InputValidators {
         if (value == null || value.isEmpty()) {
             return "Password is required.";
         }
-        if (value.length() < 8) {
-            return "Password must be at least 8 characters.";
+        if (value.length() < 6) {
+            return "Password must be at least 6 characters.";
         }
         return null;
     }

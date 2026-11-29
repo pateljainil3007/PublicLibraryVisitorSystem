@@ -21,7 +21,7 @@ Follow these steps to connect **Public Library Manager** (`com.library.publicman
 
 ## 3. Enable Firebase Authentication
 1. In Firebase Console -> **Build** -> **Authentication** -> **Get started**.
-2. Open the **Sign-in method** tab and enable **Email/Password** (keep Email link disabled unless desired).
+2. Open the **Sign-in method** tab and enable **Email/Password**.
 
 ## 4. Create Cloud Firestore and Deploy Security Rules
 1. In Firebase Console -> **Build** -> **Firestore Database** -> **Create database**.
@@ -39,7 +39,7 @@ Follow these steps to connect **Public Library Manager** (`com.library.publicman
 ## 5. Securely Establish the First Administrator
 Never hardcode admin passwords or secrets inside the Android app. Choose **one** of these two trusted methods:
 
-### Option A — Trusted Admin SDK Script (Recommended; sets both Custom Claims and Firestore profile)
+### Option A — Trusted Admin SDK Script (Recommended; sets both Custom Claims and `users/{uid}`)
 1. In Firebase Console -> **Project settings** -> **Service accounts**, click **Generate new private key** and save the JSON outside this repository (or as a gitignored path such as `firebase/scripts/service-account.json`).
 2. Run:
    ```bash
@@ -49,22 +49,16 @@ Never hardcode admin passwords or secrets inside the Android app. Choose **one**
    $env:GOOGLE_APPLICATION_CREDENTIALS="C:\path\to\service-account.json"
    node bootstrap-admin.js --email librarian@example.org --name "Head Librarian" --password "ChooseAStrongPassword!"
    ```
-   If the user already registered through the app (so their Firebase Auth user exists), omit `--password` and the script will promote them to `role: "admin"`, `status: "approved"`, and set `{ role: "admin", status: "approved", admin: true }` custom claims.
+   If the user already registered through the app (so their Firebase Auth user exists), omit `--password` and the script will update `users/<uid>` to `role: "admin"` and set `{ role: "admin", admin: true }` custom claims.
 
 ### Option B — Firebase Console Manual Provisioning (Works on Spark Free Plan)
-1. Register the first account on the app's Sign-In screen (or create the user in **Authentication** -> **Users**). Note the user's **UID**.
-2. Open **Firestore Database** -> `staffAccounts` -> `<UID>` (create the document if not present yet).
-3. Set fields:
-   - `uid`: `<UID>` (string)
-   - `displayName`: `"Head Librarian"` (string)
-   - `email`: `"librarian@example.org"` (string)
-   - `role`: `"admin"` (string)
-   - `status`: `"approved"` (string)
-   - `createdAt`, `updatedAt`, `reviewedAt`: current timestamp
-4. Restart or refresh the app; the user now has Administrator access.
+1. Register the first account on the app's Sign-In screen using **Create Account**. The Authorization Required screen displays the user's **UID** with a **Copy UID** button.
+2. Open **Firestore Database** -> `users` -> `<UID>` (the app creates this document automatically in `pending` role).
+3. Update `role` to `"admin"`.
+4. Tap **Check Authorization** (or wait for the real-time listener); the user now has Administrator access.
 
 ## 6. (Optional, Blaze Plan) Deploy Cloud Functions for Custom-Claim Sync
-Our `firestore.rules` already enforce instant revocation via `staffAccounts/{uid}`, so the app works securely on the **Spark (free)** plan without Cloud Functions. If your project is on the **Blaze** plan and you also want automatic Firebase Auth custom-claim mirroring and server-side refresh-token revocation:
+Our `firestore.rules` already enforce instant revocation via `users/{uid}.role`, so the app works securely on the **Spark (free)** plan without Cloud Functions. If your project is on the **Blaze** plan and you also want automatic Firebase Auth custom-claim mirroring and server-side refresh-token revocation:
 ```bash
 cd firebase/functions
 npm install
@@ -73,10 +67,10 @@ firebase deploy --only functions
 ```
 
 ## 7. Approving Additional Library Staff
-1. New staff register on the Sign-In screen using the **Register Staff** toggle.
-2. Their account is saved with `role: "staff"` and `status: "pending"`. They see the **Pending Administrator Approval** screen and cannot read visitors, books, or loans.
-3. An approved admin opens **Dashboard -> Staff Approvals & Roles** (or the toolbar shield icon), reviews pending accounts, and clicks **Approve Staff** or **Approve Admin** (or **Reject** / **Revoke Access** later).
-4. Approval is one-time: approved staff stay approved across sessions until an admin revokes their access.
+1. New staff register on the Sign-In screen using **Create Account**.
+2. Their Firestore profile is saved at `users/{uid}` with `role: "pending"`. They see the **Authorization Required** screen (with Name, Email, Status, and Copy UID) and cannot read visitors, books, or loans.
+3. An approved admin opens **User Management** (toolbar shield icon or Dashboard -> **User Management**), taps **Change** on the user's row, and selects **Staff** or **Admin** (or **Access Revoked** / **Pending Approval** later).
+4. Approval is one-time: users in `staff` or `admin` role stay authorized across sessions until an admin changes their role to `revoked` or `pending`.
 
 ## 8. Loading and Removing Demonstration Sample Data
 All sample data uses fictional names, `@example.org` / `@example.com` / `@example.net` addresses, `555-01xx` phone numbers, deterministic IDs (`sample_visitor_01`, `sample_book_01`, `sample_loan_01`), and `sampleData: true`.

@@ -27,6 +27,6 @@ public class ErrorMapperTest {
         assertTrue(ErrorMapper.map(emailInUse, "fallback").contains("already exists"));
 
         FirebaseNetworkException networkErr = mock(FirebaseNetworkException.class);
-        assertTrue(ErrorMapper.map(networkErr, "fallback").contains("Network connection unavailable"));
+        assertTrue(ErrorMapper.map(networkErr, "fallback").contains("Network error"));
     }
 }

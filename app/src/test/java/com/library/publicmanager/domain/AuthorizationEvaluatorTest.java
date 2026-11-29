@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import com.library.publicmanager.data.model.StaffAccount;
+import com.library.publicmanager.data.model.UserRole;
 
 import org.junit.Test;
 
@@ -12,46 +13,32 @@ public class AuthorizationEvaluatorTest {
 
     @Test
     public void evaluate_unauthenticatedReturnsUnauthenticatedWithNoAccess() {
-        StaffAccount approvedAdmin = new StaffAccount("u1", "Admin", "admin@example.org",
-                StaffAccount.ROLE_ADMIN, StaffAccount.STATUS_APPROVED);
+        StaffAccount admin = new StaffAccount("u1", "Admin", "admin@example.org", UserRole.ADMIN);
 
-        AuthorizationEvaluator.AccessState state = AuthorizationEvaluator.evaluate(false, approvedAdmin);
+        AuthorizationEvaluator.AccessState state = AuthorizationEvaluator.evaluate(false, admin);
         assertEquals(AuthorizationEvaluator.AccessState.UNAUTHENTICATED, state);
         assertFalse(AuthorizationEvaluator.hasLibraryDataAccess(state));
         assertFalse(AuthorizationEvaluator.hasAdminAccess(state));
     }
 
     @Test
-    public void evaluate_pendingAndRejectedAndRevokedHaveNoLibraryAccess() {
-        StaffAccount pending = new StaffAccount("u1", "S1", "s1@example.org",
-                StaffAccount.ROLE_STAFF, StaffAccount.STATUS_PENDING);
-        StaffAccount pendingAdmin = new StaffAccount("u4", "A2", "a2@example.org",
-                StaffAccount.ROLE_ADMIN, StaffAccount.STATUS_PENDING);
-        StaffAccount rejected = new StaffAccount("u2", "S2", "s2@example.org",
-                StaffAccount.ROLE_STAFF, StaffAccount.STATUS_REJECTED);
-        StaffAccount revokedAdmin = new StaffAccount("u3", "A1", "a1@example.org",
-                StaffAccount.ROLE_ADMIN, StaffAccount.STATUS_REVOKED);
+    public void evaluate_pendingAndRevokedHaveNoLibraryAccess() {
+        StaffAccount pending = new StaffAccount("u1", "S1", "s1@example.org", UserRole.PENDING);
+        StaffAccount revoked = new StaffAccount("u2", "A1", "a1@example.org", UserRole.REVOKED);
 
         assertEquals(AuthorizationEvaluator.AccessState.PENDING_APPROVAL, AuthorizationEvaluator.evaluate(true, null));
         assertEquals(AuthorizationEvaluator.AccessState.PENDING_APPROVAL, AuthorizationEvaluator.evaluate(true, pending));
-        assertEquals(AuthorizationEvaluator.AccessState.PENDING_APPROVAL, AuthorizationEvaluator.evaluate(true, pendingAdmin));
-        assertEquals(AuthorizationEvaluator.AccessState.REJECTED, AuthorizationEvaluator.evaluate(true, rejected));
-        assertEquals(AuthorizationEvaluator.AccessState.REVOKED, AuthorizationEvaluator.evaluate(true, revokedAdmin));
+        assertEquals(AuthorizationEvaluator.AccessState.REVOKED, AuthorizationEvaluator.evaluate(true, revoked));
 
         assertFalse(AuthorizationEvaluator.hasLibraryDataAccess(AuthorizationEvaluator.evaluate(true, pending)));
-        assertFalse(AuthorizationEvaluator.hasLibraryDataAccess(AuthorizationEvaluator.evaluate(true, pendingAdmin)));
-        assertFalse(AuthorizationEvaluator.hasAdminAccess(AuthorizationEvaluator.evaluate(true, pendingAdmin)));
-        assertFalse(AuthorizationEvaluator.hasLibraryDataAccess(AuthorizationEvaluator.evaluate(true, rejected)));
-        assertFalse(AuthorizationEvaluator.hasLibraryDataAccess(AuthorizationEvaluator.evaluate(true, revokedAdmin)));
-        assertFalse(AuthorizationEvaluator.hasAdminAccess(AuthorizationEvaluator.evaluate(true, revokedAdmin)));
+        assertFalse(AuthorizationEvaluator.hasLibraryDataAccess(AuthorizationEvaluator.evaluate(true, revoked)));
+        assertFalse(AuthorizationEvaluator.hasAdminAccess(AuthorizationEvaluator.evaluate(true, revoked)));
     }
 
     @Test
     public void evaluate_approvedStaffAndAdminPermissions() {
-        StaffAccount staff = new StaffAccount("u1", "Staff", "staff@example.org",
-                StaffAccount.ROLE_STAFF, StaffAccount.STATUS_APPROVED);
-        StaffAccount admin = new StaffAccount("u2", "Admin", "admin@example.org",
-                StaffAccount.ROLE_ADMIN, StaffAccount.STATUS_APPROVED);
+        StaffAccount staff = new StaffAccount("u1", "Staff", "staff@example.org", UserRole.STAFF);
+        StaffAccount admin = new StaffAccount("u2", "Admin", "admin@example.org", UserRole.ADMIN);
 
         AuthorizationEvaluator.AccessState staffState = AuthorizationEvaluator.evaluate(true, staff);
         assertEquals(AuthorizationEvaluator.AccessState.APPROVED_STAFF, staffState);
@@ -65,22 +52,35 @@ public class AuthorizationEvaluatorTest {
     }
 
     @Test
-    public void validateAdminAccountChange_blocksSelfModificationAndInvalidValues() {
-        StaffAccount adminSelf = new StaffAccount("admin1", "Admin", "admin@example.org",
-                StaffAccount.ROLE_ADMIN, StaffAccount.STATUS_APPROVED);
-        StaffAccount targetStaff = new StaffAccount("staff2", "Staff", "staff@example.org",
-                StaffAccount.ROLE_STAFF, StaffAccount.STATUS_PENDING);
+    public void validateAdminRoleChange_blocksSelfModificationAndAllowsValidChanges() {
+        StaffAccount adminSelf = new StaffAccount("admin1", "Admin", "admin@example.org", UserRole.ADMIN);
+        StaffAccount targetStaff = new StaffAccount("staff2", "Staff", "staff@example.org", UserRole.PENDING);
 
-        assertFalse(AuthorizationEvaluator.validateAdminAccountChange(
-                "admin1", adminSelf, StaffAccount.STATUS_REVOKED, StaffAccount.ROLE_STAFF).isValid());
+        assertFalse(AuthorizationEvaluator.validateAdminRoleChange(
+                "admin1", adminSelf, UserRole.REVOKED).isValid());
 
-        assertFalse(AuthorizationEvaluator.validateAdminAccountChange(
-                "admin1", targetStaff, StaffAccount.STATUS_APPROVED, "superuser").isValid());
+        assertFalse(AuthorizationEvaluator.validateAdminRoleChange(
+                "admin1", targetStaff, null).isValid());
 
-        assertFalse(AuthorizationEvaluator.validateAdminAccountChange(
-                "admin1", targetStaff, "deleted", StaffAccount.ROLE_STAFF).isValid());
+        assertTrue(AuthorizationEvaluator.validateAdminRoleChange(
+                "admin1", targetStaff, UserRole.STAFF).isValid());
+        assertTrue(AuthorizationEvaluator.validateAdminRoleChange(
+                "admin1", targetStaff, UserRole.ADMIN).isValid());
+        assertTrue(AuthorizationEvaluator.validateAdminRoleChange(
+                "admin1", targetStaff, UserRole.REVOKED).isValid());
+    }
 
-        assertTrue(AuthorizationEvaluator.validateAdminAccountChange(
-                "admin1", targetStaff, StaffAccount.STATUS_APPROVED, StaffAccount.ROLE_STAFF).isValid());
+    @Test
+    public void userRole_parsesValuesAndDefaultsUnknownToPending() {
+        assertEquals(UserRole.ADMIN, UserRole.fromValue("ADMIN"));
+        assertEquals(UserRole.STAFF, UserRole.fromValue("staff"));
+        assertEquals(UserRole.REVOKED, UserRole.fromValue("revoked"));
+        assertEquals(UserRole.PENDING, UserRole.fromValue("unknown_role"));
+        assertEquals(UserRole.PENDING, UserRole.fromValue(null));
+
+        assertTrue(UserRole.ADMIN.isAuthorized());
+        assertTrue(UserRole.STAFF.isAuthorized());
+        assertFalse(UserRole.PENDING.isAuthorized());
+        assertFalse(UserRole.REVOKED.isAuthorized());
     }
 }

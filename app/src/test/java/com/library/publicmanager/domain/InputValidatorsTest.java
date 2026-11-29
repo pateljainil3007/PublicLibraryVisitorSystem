@@ -10,6 +10,18 @@ import java.time.LocalDate;
 public class InputValidatorsTest {
 
     @Test
+    public void staffAuthValidators_matchRegistrationRules() {
+        assertNull(InputValidators.validateStaffFullName("Jordan Taylor"));
+        assertNotNull(InputValidators.validateStaffFullName("   "));
+
+        assertNull(InputValidators.validatePassword("secret"));
+        assertNotNull(InputValidators.validatePassword("12345"));
+
+        assertNull(InputValidators.validateConfirmPassword("secret", "secret"));
+        assertNotNull(InputValidators.validateConfirmPassword("secret", "different"));
+    }
+
+    @Test
     public void visitorValidators_acceptValidAndRejectInvalidInputs() {
         LocalDate today = LocalDate.of(2026, 11, 29);
 

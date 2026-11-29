@@ -1,30 +1,30 @@
 # Firestore Collections & Data Model
 
-Calendar dates (`dateOfBirth`, `checkoutDate`, `dueDate`, `returnDate`) are stored as ISO-8601 `YYYY-MM-DD` strings so day-level due/overdue calculations are immune to device timezone shifts. Audit timestamps (`createdAt`, `updatedAt`, `reviewedAt`) use Firestore `Timestamp`.
+Calendar dates (`dateOfBirth`, `checkoutDate`, `dueDate`, `returnDate`) are stored as ISO-8601 `YYYY-MM-DD` strings so day-level due/overdue calculations are immune to device timezone shifts. Audit timestamps (`createdAt`, `updatedAt`) use Firestore `Timestamp`.
 
 ---
 
-## 1. `staffAccounts/{uid}`
-Stores staff identity, role, and one-time approval/revocation status.
+## 1. `users/{uid}`
+Stores staff identity, role, and one-time approval/revocation state (matching the `users/{uid}` schema).
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `uid` | `string` | Yes | Must match document ID and `request.auth.uid` |
-| `displayName` | `string` | Yes | 1–120 chars |
 | `email` | `string` | Yes | Staff email address |
-| `role` | `string` | Yes | `"staff"` or `"admin"` (self-create locked to `"staff"`) |
-| `status` | `string` | Yes | `"pending"`, `"approved"`, `"rejected"`, or `"revoked"` (self-create locked to `"pending"`) |
-| `reviewedByUid` | `string \| null` | No | Admin UID who approved/rejected/revoked |
-| `reviewedByEmail` | `string \| null` | No | Admin email for audit trail |
-| `reviewNote` | `string \| null` | No | Optional note entered by admin |
+| `displayName` | `string` | Yes | 1–120 chars |
+| `role` | `string` | Yes | `"pending"`, `"staff"`, `"admin"`, or `"revoked"` (self-create locked to `"pending"`) |
 | `createdAt` | `Timestamp` | Yes | Account creation time |
 | `updatedAt` | `Timestamp` | Yes | Last update time |
-| `reviewedAt` | `Timestamp \| null` | No | Last approval/revocation time |
+
+Authorization semantics:
+- `"staff"` and `"admin"` are authorized to access library records (`visitors`, `books`, `loans`, `librarySettings`).
+- `"admin"` additionally grants access to `users` role management, lending configuration, and sample data management.
+- `"pending"` and `"revoked"` block all library data access in both the app and `firestore.rules`.
 
 ---
 
 ## 2. `visitors/{visitorId}`
-Stores public library patron records. Accessible only to approved staff/admins.
+Stores public library patron records. Accessible only to authorized `staff` and `admin` users.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |

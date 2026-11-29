@@ -7,7 +7,7 @@
  *   node bootstrap-admin.js --email admin@yourlibrary.org --name "Head Librarian"
  *
  * Optional: pass --password "TemporaryStrongPassword!" if the Auth user does not exist yet.
- * If --password is omitted for an existing Auth user, it promotes that existing user to approved admin.
+ * If --password is omitted for an existing Auth user, it promotes that existing user to admin.
  */
 
 const admin = require("firebase-admin");
@@ -55,9 +55,9 @@ async function main() {
     if (err.code !== "auth/user-not-found") {
       throw err;
     }
-    if (!password || password.length < 8) {
+    if (!password || password.length < 6) {
       console.error("User does not exist in Firebase Auth yet.");
-      console.error("Either sign up/create the user first, or pass --password with at least 8 characters.");
+      console.error("Either sign up/create the user first, or pass --password with at least 6 characters.");
       process.exit(1);
     }
     userRecord = await admin.auth().createUser({
@@ -72,33 +72,27 @@ async function main() {
   // Set trusted Firebase Auth custom claims.
   await admin.auth().setCustomUserClaims(userRecord.uid, {
     role: "admin",
-    status: "approved",
     admin: true,
   });
 
-  // Create or update authoritative staffAccounts profile.
+  // Create or update authoritative users/{uid} profile.
   const now = admin.firestore.FieldValue.serverTimestamp();
-  const staffRef = admin.firestore().collection("staffAccounts").doc(userRecord.uid);
-  const existingSnap = await staffRef.get();
+  const userRef = admin.firestore().collection("users").doc(userRecord.uid);
+  const existingSnap = await userRef.get();
 
   const payload = {
     uid: userRecord.uid,
-    displayName: userRecord.displayName || displayName,
     email: userRecord.email,
+    displayName: userRecord.displayName || displayName,
     role: "admin",
-    status: "approved",
-    reviewedByUid: "bootstrap-script",
-    reviewedByEmail: "system-bootstrap",
-    reviewNote: "Initial administrator provisioned via trusted Admin SDK script.",
-    reviewedAt: now,
     updatedAt: now,
   };
   if (!existingSnap.exists) {
     payload.createdAt = now;
   }
 
-  await staffRef.set(payload, { merge: true });
-  console.log(`Successfully established approved admin: ${userRecord.email} (uid: ${userRecord.uid})`);
+  await userRef.set(payload, { merge: true });
+  console.log(`Successfully established admin on users/${userRecord.uid}: ${userRecord.email}`);
   process.exit(0);
 }
 

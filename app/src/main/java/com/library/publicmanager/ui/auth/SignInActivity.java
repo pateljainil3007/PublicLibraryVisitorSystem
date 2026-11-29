@@ -2,8 +2,13 @@ package com.library.publicmanager.ui.auth;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.View;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseUser;
@@ -18,8 +23,8 @@ import com.library.publicmanager.domain.InputValidators;
 import com.library.publicmanager.ui.main.MainActivity;
 
 /**
- * First screen of the application: supports library staff email/password sign-in
- * and new staff registration (which always starts in {@code pending} approval status).
+ * First screen of the application: supports staff email/password sign-in,
+ * password reset dialog, and creating new accounts in {@code pending} role.
  */
 public class SignInActivity extends AppCompatActivity {
 
@@ -80,29 +85,54 @@ public class SignInActivity extends AppCompatActivity {
             if (authRepository == null) {
                 return;
             }
-            clearMessagesAndErrors();
-            String email = getText(binding.etEmail);
-            String emailError = InputValidators.validateEmail(email);
-            if (emailError != null) {
-                binding.tilEmail.setError(emailError);
-                return;
-            }
-            setLoading(true);
-            authRepository.sendPasswordReset(email, new ResultCallback<Void>() {
-                @Override
-                public void onSuccess(Void result) {
-                    setLoading(false);
-                    binding.tvAuthSuccess.setText("Password reset email sent to " + email.trim() + ".");
-                    binding.tvAuthSuccess.setVisibility(View.VISIBLE);
-                }
-
-                @Override
-                public void onError(String message) {
-                    setLoading(false);
-                    showError(message);
-                }
-            });
+            showPasswordResetDialog();
         });
+    }
+
+    private void showPasswordResetDialog() {
+        clearMessagesAndErrors();
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        container.setPadding(pad, pad / 2, pad, 0);
+
+        TextView prompt = new TextView(this);
+        prompt.setText("Enter your account email address to receive a password reset link.");
+        container.addView(prompt);
+
+        EditText emailInput = new EditText(this);
+        emailInput.setHint("Email");
+        emailInput.setInputType(InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        emailInput.setText(getText(binding.etEmail).trim());
+        container.addView(emailInput);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Reset Password")
+                .setView(container)
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Send Link", (dialog, which) -> {
+                    String targetEmail = emailInput.getText() != null ? emailInput.getText().toString().trim() : "";
+                    if (InputValidators.validateEmail(targetEmail) != null) {
+                        showError("Enter a valid email address for password reset.");
+                        return;
+                    }
+                    setLoading(true);
+                    authRepository.sendPasswordReset(targetEmail, new ResultCallback<Void>() {
+                        @Override
+                        public void onSuccess(Void result) {
+                            setLoading(false);
+                            binding.tvAuthSuccess.setText("Password reset instructions sent to " + targetEmail + ".");
+                            binding.tvAuthSuccess.setVisibility(View.VISIBLE);
+                        }
+
+                        @Override
+                        public void onError(String message) {
+                            setLoading(false);
+                            showError(message);
+                        }
+                    });
+                })
+                .show();
     }
 
     private void checkExistingSession() {
@@ -137,8 +167,9 @@ public class SignInActivity extends AppCompatActivity {
             binding.tilEmail.setError(emailError);
             valid = false;
         }
-        if (password.isEmpty()) {
-            binding.tilPassword.setError("Password is required.");
+        String passwordError = InputValidators.validatePassword(password);
+        if (passwordError != null) {
+            binding.tilPassword.setError(passwordError);
             valid = false;
         }
         if (!valid) {
@@ -169,7 +200,7 @@ public class SignInActivity extends AppCompatActivity {
         String confirmPassword = getText(binding.etConfirmPassword);
 
         boolean valid = true;
-        String nameError = InputValidators.validateRequiredName(displayName, "Staff full name");
+        String nameError = InputValidators.validateStaffFullName(displayName);
         if (nameError != null) {
             binding.tilDisplayName.setError(nameError);
             valid = false;
