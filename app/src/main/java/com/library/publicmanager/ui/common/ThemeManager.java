@@ -46,7 +46,7 @@ public final class ThemeManager {
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                 .edit()
                 .putInt(KEY_NIGHT_MODE, nextMode)
-                .apply();
+                .commit();
         AppCompatDelegate.setDefaultNightMode(nextMode);
         return nextDark;
     }

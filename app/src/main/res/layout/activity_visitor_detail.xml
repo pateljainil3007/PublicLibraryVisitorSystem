@@ -1,32 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_background"
-    android:orientation="vertical">
+    android:background="@color/color_background">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        style="@style/LibraryToolbar"
-        android:layout_width="match_parent"
+    <LinearLayout
+        android:id="@id/appBarLayout"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:title="Visitor Record" />
+        android:background="@color/color_surface"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/color_divider" />
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            style="@style/LibraryToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="Visitor Record" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/color_divider" />
+    </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="16dp">
+        android:id="@id/scrollContent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toTopOf="@id/bottomActionBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/appBarLayout">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <ProgressBar
                 android:id="@+id/progressVisitorDetail"
@@ -39,7 +55,7 @@
                 android:id="@+id/tvVisitorDetailError"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
+                android:layout_marginBottom="12dp"
                 android:background="@drawable/bg_banner_error"
                 android:padding="12dp"
                 android:textColor="@color/status_error_fg"
@@ -68,16 +84,16 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
                             android:textColor="@color/text_primary"
+                            android:textSize="21sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/tvSampleBadge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginEnd="6dp"
-                            android:letterSpacing="0.04"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_badge"
                             android:paddingHorizontal="8dp"
                             android:paddingVertical="3dp"
                             android:text="SAMPLE"
@@ -89,10 +105,11 @@
                             android:id="@+id/tvArchiveBadge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:letterSpacing="0.04"
-                            android:paddingHorizontal="10dp"
-                            android:paddingVertical="4dp"
-                            android:textSize="11sp"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_badge"
+                            android:paddingHorizontal="9dp"
+                            android:paddingVertical="3dp"
+                            android:textSize="10sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
@@ -105,31 +122,35 @@
                         android:padding="14dp">
 
                         <TextView
-                            android:id="@+id/tvVisitorEmail"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/text_primary" />
-
-                        <TextView
                             android:id="@+id/tvVisitorPhone"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textColor="@color/text_primary" />
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvVisitorEmail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
 
                         <TextView
                             android:id="@+id/tvVisitorDob"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textColor="@color/text_secondary" />
+                            android:layout_marginTop="5dp"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
 
                         <TextView
                             android:id="@+id/tvVisitorAddress"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textColor="@color/text_secondary" />
+                            android:layout_marginTop="5dp"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -140,79 +161,105 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnEditVisitor"
-                            style="@style/LibraryOutlinedButton"
+                            style="@style/LibraryTonalButton"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="44dp"
                             android:layout_marginEnd="6dp"
                             android:layout_weight="1"
-                            android:text="Edit" />
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:text="Edit Details" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnArchiveVisitor"
                             style="@style/LibraryOutlinedButton"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="44dp"
                             android:layout_marginStart="6dp"
                             android:layout_weight="1"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
                             android:text="Archive" />
                     </LinearLayout>
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnCheckoutForVisitor"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Check Out Book to Visitor" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Current Loans"
-                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                android:textColor="@color/text_primary"
+                android:layout_marginBottom="8dp"
+                android:text="CURRENTLY BORROWED"
+                android:textColor="@color/text_muted"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvNoCurrentLoans"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="No currently borrowed books."
-                android:textColor="@color/text_muted" />
+                android:background="@drawable/bg_surface_panel"
+                android:padding="14dp"
+                android:text="No active books checked out to this visitor."
+                android:textColor="@color/text_secondary"
+                android:visibility="gone" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvCurrentLoans"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:nestedScrollingEnabled="false" />
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="Previous Loans (Returned)"
-                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                android:textColor="@color/text_primary"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
+                android:text="PAST RETURNED HISTORY"
+                android:textColor="@color/text_muted"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvNoPreviousLoans"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="No previous loan history."
-                android:textColor="@color/text_muted" />
+                android:background="@drawable/bg_surface_panel"
+                android:padding="14dp"
+                android:text="No previous returned loans on record."
+                android:textColor="@color/text_secondary"
+                android:visibility="gone" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvPreviousLoans"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:nestedScrollingEnabled="false" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-</LinearLayout>
+
+    <!-- Sticky Docked Primary Checkout Bar -->
+    <LinearLayout
+        android:id="@id/bottomActionBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/color_surface"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="14dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCheckoutForVisitor"
+            style="@style/LibraryPrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Issue Book to Visitor"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

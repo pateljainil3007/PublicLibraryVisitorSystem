@@ -72,6 +72,7 @@ public class VisitorAdapter extends RecyclerView.Adapter<VisitorAdapter.VisitorV
         }
 
         void bind(Visitor visitor) {
+            binding.tvVisitorInitial.setText(UiFormatters.extractInitials(visitor.getFullName()));
             binding.tvVisitorName.setText(visitor.getFullName());
             binding.tvVisitorContact.setText(visitor.getEmail() + " • " + visitor.getPhone());
 

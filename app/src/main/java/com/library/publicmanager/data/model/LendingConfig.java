@@ -8,8 +8,8 @@ import com.google.firebase.Timestamp;
 public class LendingConfig {
 
     public static final int DEFAULT_LOAN_DAYS = 14;
-    public static final double DEFAULT_DAILY_OVERDUE_RATE = 0.50;
-    public static final String DEFAULT_CURRENCY_CODE = "USD";
+    public static final double DEFAULT_DAILY_OVERDUE_RATE = 5.00;
+    public static final String DEFAULT_CURRENCY_CODE = "INR";
 
     private int defaultLoanDays = DEFAULT_LOAN_DAYS;
     private double dailyOverdueRate = DEFAULT_DAILY_OVERDUE_RATE;

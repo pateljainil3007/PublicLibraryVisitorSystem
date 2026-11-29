@@ -33,10 +33,10 @@ public final class SampleDataFactory {
                 now));
         visitors.add(makeVisitor(
                 "sample_visitor_02",
-                "Priya Nair",
+                "Clara Bennett",
                 "555-0102",
                 "1986-09-23",
-                "priya.nair@example.org",
+                "clara.bennett@example.org",
                 "44 Cedar Brook Rd, Springfield",
                 adminUid,
                 now));
@@ -73,25 +73,25 @@ public final class SampleDataFactory {
     public static List<Book> createSampleBooks(String adminUid, Timestamp now) {
         List<Book> books = new ArrayList<>();
         // Note: sample_book_01 has 1 active loan (sample_loan_01), so 3 total / 2 available.
-        books.add(makeBook("sample_book_01", "The Public Square: Civic Spaces in History", "Clara Whitfield",
-                "978-0-00-000101-4", "History", 2019, 3, 2, 28.50, adminUid, now));
+        books.add(makeBook("sample_book_01", "The Public Square: Civic Spaces in History", "Claire Whitfield",
+                "978-0-00-000101-4", "History", 2019, 3, 2, 495.00, adminUid, now));
         // Note: sample_book_02 has 1 active overdue loan (sample_loan_02), so 2 total / 1 available.
         books.add(makeBook("sample_book_02", "Practical Backyard Gardening", "Thomas Linden",
-                "978-0-00-000102-1", "Non-Fiction", 2021, 2, 1, 22.00, adminUid, now));
+                "978-0-00-000102-1", "Non-Fiction", 2021, 2, 1, 350.00, adminUid, now));
         // Note: sample_book_03 has 1 active overdue loan (sample_loan_03), so 1 total / 0 available.
         books.add(makeBook("sample_book_03", "Introduction to Community Astronomy", "Dr. Nadia Farouk",
-                "978-0-00-000103-8", "Science", 2023, 1, 0, 34.95, adminUid, now));
+                "978-0-00-000103-8", "Science", 2023, 1, 0, 625.00, adminUid, now));
         // Note: sample_book_04 has 1 active loan (sample_loan_04), so 4 total / 3 available.
         books.add(makeBook("sample_book_04", "Lanterns Over Harbor Street", "Julian Vance",
-                "978-0-00-000104-5", "Fiction", 2020, 4, 3, 17.99, adminUid, now));
+                "978-0-00-000104-5", "Fiction", 2020, 4, 3, 299.00, adminUid, now));
         books.add(makeBook("sample_book_05", "Everyday Java & Software Craft", "Hannah Cho",
-                "978-0-00-000105-2", "Technology", 2022, 2, 2, 45.00, adminUid, now));
+                "978-0-00-000105-2", "Technology", 2022, 2, 2, 795.00, adminUid, now));
         books.add(makeBook("sample_book_06", "Field Guide to Woodland Birds", "Arthur Pendelton",
-                "978-0-00-000106-9", "Reference", 2018, 2, 2, 31.25, adminUid, now));
+                "978-0-00-000106-9", "Reference", 2018, 2, 2, 540.00, adminUid, now));
         books.add(makeBook("sample_book_07", "Stories from the Cedar Valley", "Miriam Solis",
-                "978-0-00-000107-6", "Children", 2024, 5, 5, 14.50, adminUid, now));
-        books.add(makeBook("sample_book_08", "Civic Architecture of the Midwest", "Owen Gallagher",
-                "978-0-00-000108-3", "Arts", 2016, 2, 2, 39.00, adminUid, now));
+                "978-0-00-000107-6", "Children", 2024, 5, 5, 245.00, adminUid, now));
+        books.add(makeBook("sample_book_08", "Civic Architecture & Public Spaces", "Owen Gallagher",
+                "978-0-00-000108-3", "Arts", 2016, 2, 2, 680.00, adminUid, now));
         return books;
     }
 
@@ -104,7 +104,7 @@ public final class SampleDataFactory {
                 "sample_loan_01",
                 "sample_visitor_01", "Alex Rivera", "alex.rivera@example.org",
                 "sample_book_01", "The Public Square: Civic Spaces in History", "978-0-00-000101-4",
-                28.50, rate,
+                495.00, rate,
                 today.minusDays(4).toString(), today.plusDays(10).toString(), null,
                 Loan.STATUS_ACTIVE, null,
                 "Example active loan within due window.",
@@ -113,9 +113,9 @@ public final class SampleDataFactory {
         // Active, 5 days overdue
         loans.add(makeLoan(
                 "sample_loan_02",
-                "sample_visitor_02", "Priya Nair", "priya.nair@example.org",
+                "sample_visitor_02", "Clara Bennett", "clara.bennett@example.org",
                 "sample_book_02", "Practical Backyard Gardening", "978-0-00-000102-1",
-                22.00, rate,
+                350.00, rate,
                 today.minusDays(19).toString(), today.minusDays(5).toString(), null,
                 Loan.STATUS_ACTIVE, null,
                 "Example overdue loan (5 days past due).",
@@ -126,7 +126,7 @@ public final class SampleDataFactory {
                 "sample_loan_03",
                 "sample_visitor_03", "Samuel Okafor", "samuel.okafor@example.com",
                 "sample_book_03", "Introduction to Community Astronomy", "978-0-00-000103-8",
-                34.95, rate,
+                625.00, rate,
                 today.minusDays(26).toString(), today.minusDays(12).toString(), null,
                 Loan.STATUS_ACTIVE, null,
                 "Example overdue loan; last available copy checked out.",
@@ -137,7 +137,7 @@ public final class SampleDataFactory {
                 "sample_loan_04",
                 "sample_visitor_04", "Elena Kowalski", "elena.kowalski@example.net",
                 "sample_book_04", "Lanterns Over Harbor Street", "978-0-00-000104-5",
-                17.99, rate,
+                299.00, rate,
                 today.minusDays(14).toString(), today.toString(), null,
                 Loan.STATUS_ACTIVE, null,
                 "Example active loan due today.",
@@ -148,7 +148,7 @@ public final class SampleDataFactory {
                 "sample_loan_05",
                 "sample_visitor_01", "Alex Rivera", "alex.rivera@example.org",
                 "sample_book_05", "Everyday Java & Software Craft", "978-0-00-000105-2",
-                45.00, rate,
+                795.00, rate,
                 today.minusDays(32).toString(), today.minusDays(18).toString(), today.minusDays(20).toString(),
                 Loan.STATUS_RETURNED, 0.0,
                 "Example completed loan returned before due date.",
@@ -159,7 +159,7 @@ public final class SampleDataFactory {
                 "sample_loan_06",
                 "sample_visitor_05", "Marcus Chen", "marcus.chen@example.org",
                 "sample_book_06", "Field Guide to Woodland Birds", "978-0-00-000106-9",
-                31.25, rate,
+                540.00, rate,
                 today.minusDays(40).toString(), today.minusDays(26).toString(), today.minusDays(23).toString(),
                 Loan.STATUS_RETURNED, Math.round(3 * rate * 100.0) / 100.0,
                 "Example completed loan returned 3 days late.",

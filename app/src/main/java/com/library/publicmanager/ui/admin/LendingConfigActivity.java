@@ -21,6 +21,7 @@ import com.library.publicmanager.domain.InputValidators;
 import com.library.publicmanager.ui.auth.AccessStatusActivity;
 import com.library.publicmanager.ui.auth.SignInActivity;
 import com.library.publicmanager.ui.common.UiFormatters;
+import com.library.publicmanager.ui.common.WindowInsetsHelper;
 
 import java.util.Locale;
 
@@ -40,6 +41,12 @@ public class LendingConfigActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityLendingConfigBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        WindowInsetsHelper.applyScreenInsets(
+                this,
+                binding.appBarLayout,
+                binding.bottomActionBar,
+                binding.scrollContent);
 
         binding.toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
         binding.toolbar.setNavigationOnClickListener(v -> finish());
@@ -145,7 +152,7 @@ public class LendingConfigActivity extends AppCompatActivity {
             valid = false;
         }
         if (currencyStr.isEmpty() || currencyStr.length() > 10) {
-            binding.tilCurrencyCode.setError("Enter a valid currency code (e.g. USD).");
+            binding.tilCurrencyCode.setError("Enter a valid currency code (e.g. INR).");
             valid = false;
         }
         if (!valid) {

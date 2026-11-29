@@ -21,6 +21,7 @@ import com.library.publicmanager.databinding.ActivitySignInBinding;
 import com.library.publicmanager.domain.AuthorizationEvaluator;
 import com.library.publicmanager.domain.InputValidators;
 import com.library.publicmanager.ui.common.ThemeManager;
+import com.library.publicmanager.ui.common.WindowInsetsHelper;
 import com.library.publicmanager.ui.main.MainActivity;
 
 /**
@@ -38,6 +39,11 @@ public class SignInActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivitySignInBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        WindowInsetsHelper.applyStandaloneScrollInsets(
+                this,
+                binding.layoutHeaderHero,
+                binding.scrollContent);
 
         setupThemeToggle();
         setupModeToggle();

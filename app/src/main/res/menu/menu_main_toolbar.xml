@@ -4,7 +4,7 @@
     <item
         android:id="@+id/action_toggle_theme"
         android:icon="@drawable/ic_dark_mode"
-        android:title="Toggle dark mode"
+        android:title="@string/action_toggle_theme"
         app:showAsAction="always" />
     <item
         android:id="@+id/action_admin_approvals"

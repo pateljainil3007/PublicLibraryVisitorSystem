@@ -75,7 +75,7 @@ firebase deploy --only functions
 ## 8. Loading and Removing Demonstration Sample Data
 All sample data uses fictional names, `@example.org` / `@example.com` / `@example.net` addresses, `555-01xx` phone numbers, deterministic IDs (`sample_visitor_01`, `sample_book_01`, `sample_loan_01`), and `sampleData: true`.
 
-- **In-app (Admin only):** Open **Dashboard -> Sample Data** and tap **Load Sample Data (Idempotent)** or **Remove Sample Data**.
+- **In-app (Admin only):** Open **Dashboard -> Sample Data** and tap **Add Sample Data** or **Remove Sample Data**.
 - **CLI Admin SDK scripts:**
   ```bash
   cd firebase/scripts

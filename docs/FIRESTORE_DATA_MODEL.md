@@ -103,7 +103,7 @@ Admin-configurable lending defaults.
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `defaultLoanDays` | `integer` | Yes | `1..180` (default `14`) |
-| `dailyOverdueRate` | `number` | Yes | `0..100` (default `0.50`) |
-| `currencyCode` | `string` | Yes | ISO currency code (default `"USD"`) |
+| `dailyOverdueRate` | `number` | Yes | `0..100` (default `5.00`) |
+| `currencyCode` | `string` | Yes | ISO currency code (default `"INR"`) |
 | `updatedAt` | `Timestamp` | Yes | Last updated |
 | `updatedByUid` | `string` | Yes | Admin UID |

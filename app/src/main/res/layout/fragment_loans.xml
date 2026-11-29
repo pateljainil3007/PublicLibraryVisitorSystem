@@ -8,106 +8,91 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp">
 
-        <LinearLayout
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/LibraryTextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/color_surface"
-            android:orientation="vertical"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="10dp">
+            android:hint="Search loans by book title, visitor, or catalog no."
+            app:startIconDrawable="@drawable/ic_search">
 
-            <com.google.android.material.textfield.TextInputLayout
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSearchLoans"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Search loans by book, catalog #, or visitor"
-                app:endIconMode="clear_text"
-                app:startIconDrawable="@drawable/ic_search">
+                android:inputType="text"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etSearchLoans"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="text"
-                    android:maxLines="1" />
-            </com.google.android.material.textfield.TextInputLayout>
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:scrollbars="none">
 
-            <HorizontalScrollView
-                android:layout_width="match_parent"
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupLoanFilter"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:scrollbars="none">
+                app:checkedChip="@id/chipLoansActive"
+                app:selectionRequired="true"
+                app:singleSelection="true">
 
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/chipGroupLoanFilter"
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipLoansActive"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:selectionRequired="true"
-                    app:singleSelection="true">
+                    android:text="Active Loans" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipLoansActive"
-                        style="@style/Widget.Material3.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:checked="true"
-                        android:text="Active" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipLoansOverdue"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Overdue" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipLoansOverdue"
-                        style="@style/Widget.Material3.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Overdue" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipLoansReturned"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Returned" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipLoansReturned"
-                        style="@style/Widget.Material3.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Returned" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipLoansAll"
-                        style="@style/Widget.Material3.Chip.Filter"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="All History" />
-                </com.google.android.material.chip.ChipGroup>
-            </HorizontalScrollView>
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/color_divider" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipLoansAll"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="All History" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
 
         <LinearLayout
             android:id="@+id/layoutLoansError"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
+            android:layout_marginTop="8dp"
             android:background="@drawable/bg_banner_error"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
+            android:orientation="vertical"
             android:padding="12dp"
             android:visibility="gone">
 
             <TextView
                 android:id="@+id/tvLoansError"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textColor="@color/status_error_fg"
-                android:textSize="13sp" />
+                android:textColor="@color/status_error_fg" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRetryLoans"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/LibraryOutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
                 android:text="@string/action_retry" />
         </LinearLayout>
 
@@ -116,16 +101,17 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="16dp"
             android:visibility="gone" />
 
         <TextView
             android:id="@+id/tvLoansEmpty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
             android:gravity="center"
-            android:padding="32dp"
-            android:text="No loans match your filter. Tap + to check out a book."
+            android:padding="20dp"
+            android:text="No loans match this filter.\nTap Issue Book below to check out an available title."
             android:textColor="@color/text_secondary"
             android:visibility="gone" />
 
@@ -133,22 +119,22 @@
             android:id="@+id/rvLoans"
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            android:layout_marginTop="8dp"
             android:layout_weight="1"
             android:clipToPadding="false"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="14dp"
             android:paddingBottom="92dp" />
     </LinearLayout>
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabNewLoan"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_margin="18dp"
-        android:contentDescription="Record New Loan"
-        app:backgroundTint="@color/color_primary"
-        app:srcCompat="@drawable/ic_add"
-        app:tint="@color/color_on_primary" />
+        android:layout_margin="16dp"
+        android:backgroundTint="@color/color_primary"
+        android:text="Issue Book"
+        android:textColor="@color/color_on_primary"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/color_on_primary" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

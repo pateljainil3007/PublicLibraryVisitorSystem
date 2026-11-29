@@ -21,6 +21,7 @@ import com.library.publicmanager.databinding.ActivityAccessStatusBinding;
 import com.library.publicmanager.domain.AuthorizationEvaluator;
 import com.library.publicmanager.ui.common.ThemeManager;
 import com.library.publicmanager.ui.common.UiFormatters;
+import com.library.publicmanager.ui.common.WindowInsetsHelper;
 import com.library.publicmanager.ui.main.MainActivity;
 
 /**
@@ -40,6 +41,12 @@ public class AccessStatusActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityAccessStatusBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        WindowInsetsHelper.applyScreenInsets(
+                this,
+                binding.layoutTopStatusHeader,
+                binding.bottomActionBar,
+                binding.scrollContent);
 
         authRepository = new AuthRepository();
         FirebaseUser user = authRepository.getCurrentUser();

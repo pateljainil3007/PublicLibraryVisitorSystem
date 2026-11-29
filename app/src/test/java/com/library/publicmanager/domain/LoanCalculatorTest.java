@@ -29,19 +29,19 @@ public class LoanCalculatorTest {
 
     @Test
     public void evaluate_activeOverdueLoanSeparatesPurchasePriceFromEstimate() {
-        Loan loan = makeLoan("2026-11-01", "2026-11-15", null, Loan.STATUS_ACTIVE, 49.99, 0.75);
+        // 4 days * ₹5.00/day = ₹20.00 (purchase price ₹495.00 must never be added)
+        Loan loan = makeLoan("2026-11-01", "2026-11-15", null, Loan.STATUS_ACTIVE, 495.00, 5.00);
         LoanCalculator.LoanMetrics m = LoanCalculator.evaluate(loan, LocalDate.of(2026, 11, 19));
 
         assertEquals(18L, m.getDaysBorrowed());
         assertEquals(0L, m.getDaysRemaining());
         assertEquals(4L, m.getDaysOverdue());
         assertTrue(m.isOverdueNow());
-        // 4 days * $0.75/day = $3.00 (purchase price $49.99 must never be added)
-        assertEquals(new BigDecimal("3.00"), m.getEstimatedOverdueCharge());
-        assertEquals(new BigDecimal("49.99"), m.getPurchasePrice());
-        assertTrue(m.formatExplicitOverdueFormula("$").contains("4 overdue days"));
-        assertTrue(m.formatExplicitOverdueFormula("$").contains("$3.00"));
-        assertTrue(m.formatExplicitOverdueFormula("$").contains("estimated overdue charge"));
+        assertEquals(new BigDecimal("20.00"), m.getEstimatedOverdueCharge());
+        assertEquals(new BigDecimal("495.00"), m.getPurchasePrice());
+        assertTrue(m.formatExplicitOverdueFormula("₹").contains("4 overdue days"));
+        assertTrue(m.formatExplicitOverdueFormula("₹").contains("₹20.00"));
+        assertTrue(m.formatExplicitOverdueFormula("₹").contains("estimated overdue charge"));
     }
 
     @Test

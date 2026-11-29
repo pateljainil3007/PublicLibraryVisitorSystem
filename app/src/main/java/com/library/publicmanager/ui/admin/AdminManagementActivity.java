@@ -23,6 +23,7 @@ import com.library.publicmanager.databinding.ActivityAdminManagementBinding;
 import com.library.publicmanager.domain.InputValidators;
 import com.library.publicmanager.ui.auth.AccessStatusActivity;
 import com.library.publicmanager.ui.auth.SignInActivity;
+import com.library.publicmanager.ui.common.WindowInsetsHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,6 +53,12 @@ public class AdminManagementActivity extends AppCompatActivity implements AdminS
         super.onCreate(savedInstanceState);
         binding = ActivityAdminManagementBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        WindowInsetsHelper.applyScreenInsets(
+                this,
+                binding.appBarLayout,
+                null,
+                binding.rvStaffAccounts);
 
         binding.toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
         binding.toolbar.setNavigationOnClickListener(v -> finish());

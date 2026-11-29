@@ -7,6 +7,7 @@ import android.view.MenuItem;
 import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -26,6 +27,7 @@ import com.library.publicmanager.ui.auth.AccessStatusActivity;
 import com.library.publicmanager.ui.auth.SignInActivity;
 import com.library.publicmanager.ui.books.BooksFragment;
 import com.library.publicmanager.ui.common.ThemeManager;
+import com.library.publicmanager.ui.common.WindowInsetsHelper;
 import com.library.publicmanager.ui.loans.LoansFragment;
 import com.library.publicmanager.ui.reports.ReportsFragment;
 import com.library.publicmanager.ui.visitors.VisitorsFragment;
@@ -49,6 +51,12 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        WindowInsetsHelper.applyScreenInsets(
+                this,
+                binding.appBarLayout,
+                binding.bottomNavigation,
+                null);
+
         if (!FirebaseConfigHelper.isFirebaseConfigured(this)) {
             redirectToSignIn();
             return;
@@ -68,6 +76,15 @@ public class MainActivity extends AppCompatActivity {
 
         binding.btnRetrySession.setOnClickListener(v -> observeCurrentStaff(user.getUid()));
         observeCurrentStaff(user.getUid());
+    }
+
+    @Override
+    protected void onPostCreate(@Nullable Bundle savedInstanceState) {
+        super.onPostCreate(savedInstanceState);
+        if (binding != null && authRepository != null) {
+            syncThemeToggleIcon();
+            updateToolbarForTab(binding.bottomNavigation.getSelectedItemId());
+        }
     }
 
     private void setupToolbarMenu() {
@@ -109,6 +126,7 @@ public class MainActivity extends AppCompatActivity {
         binding.bottomNavigation.setOnItemSelectedListener(item -> {
             Fragment selected = createFragmentForMenuId(item.getItemId());
             if (selected != null) {
+                updateToolbarForTab(item.getItemId());
                 getSupportFragmentManager()
                         .beginTransaction()
                         .replace(R.id.fragmentContainer, selected)
@@ -119,12 +137,34 @@ public class MainActivity extends AppCompatActivity {
         });
 
         if (savedInstanceState == null) {
+            updateToolbarForTab(R.id.nav_dashboard);
             binding.bottomNavigation.setSelectedItemId(R.id.nav_dashboard);
+        } else {
+            updateToolbarForTab(binding.bottomNavigation.getSelectedItemId());
         }
     }
 
     public void navigateToTab(int menuItemId) {
         binding.bottomNavigation.setSelectedItemId(menuItemId);
+    }
+
+    private void updateToolbarForTab(int menuId) {
+        if (menuId == R.id.nav_visitors) {
+            binding.toolbar.setTitle("Visitors Directory");
+            binding.toolbar.setSubtitle("Registered Patrons & Borrowing History");
+        } else if (menuId == R.id.nav_books) {
+            binding.toolbar.setTitle("Book Catalog");
+            binding.toolbar.setSubtitle("Holdings, Availability & Pricing");
+        } else if (menuId == R.id.nav_loans) {
+            binding.toolbar.setTitle("Borrow & Return");
+            binding.toolbar.setSubtitle("Issue Books, Due Dates & Overdue Tracking");
+        } else if (menuId == R.id.nav_reports) {
+            binding.toolbar.setTitle("Circulation Reports");
+            binding.toolbar.setSubtitle("Operational Metrics & Overdue Dues");
+        } else {
+            binding.toolbar.setTitle(getString(R.string.app_name));
+            binding.toolbar.setSubtitle("Authorized Staff Portal");
+        }
     }
 
     private Fragment createFragmentForMenuId(int menuId) {

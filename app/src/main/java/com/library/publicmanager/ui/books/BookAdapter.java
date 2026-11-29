@@ -1,10 +1,12 @@
 package com.library.publicmanager.ui.books;
 
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.library.publicmanager.R;
@@ -104,6 +106,8 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
             if (book.isArchived()) {
                 UiFormatters.styleBadge(binding.tvAvailabilityBadge, "ARCHIVED",
                         R.color.status_neutral_bg, R.color.status_neutral_fg);
+                binding.viewBookSpine.setBackgroundTintList(ColorStateList.valueOf(
+                        ContextCompat.getColor(binding.viewBookSpine.getContext(), R.color.status_neutral_fg)));
             } else if (book.getAvailableCopies() > 0) {
                 UiFormatters.styleBadge(
                         binding.tvAvailabilityBadge,
@@ -111,12 +115,16 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
                                 book.getAvailableCopies(), book.getTotalCopies()),
                         R.color.status_success_bg,
                         R.color.status_success_fg);
+                binding.viewBookSpine.setBackgroundTintList(ColorStateList.valueOf(
+                        ContextCompat.getColor(binding.viewBookSpine.getContext(), R.color.color_secondary)));
             } else {
                 UiFormatters.styleBadge(
                         binding.tvAvailabilityBadge,
                         String.format(Locale.US, "0 / %d OUT", book.getTotalCopies()),
                         R.color.status_warning_bg,
                         R.color.status_warning_fg);
+                binding.viewBookSpine.setBackgroundTintList(ColorStateList.valueOf(
+                        ContextCompat.getColor(binding.viewBookSpine.getContext(), R.color.status_warning_fg)));
             }
 
             binding.getRoot().setOnClickListener(v -> {

@@ -2,6 +2,7 @@ package com.library.publicmanager.ui.common;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -9,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.ListenerRegistration;
+import com.library.publicmanager.R;
 import com.library.publicmanager.data.AuthRepository;
 import com.library.publicmanager.data.FirebaseConfigHelper;
 import com.library.publicmanager.data.model.StaffAccount;
@@ -41,6 +43,20 @@ public abstract class BaseApprovedActivity extends AppCompatActivity {
             return;
         }
         actingUid = user.getUid();
+    }
+
+    @Override
+    protected void onPostCreate(@Nullable Bundle savedInstanceState) {
+        super.onPostCreate(savedInstanceState);
+        View topBar = findViewById(R.id.appBarLayout);
+        if (topBar == null) {
+            topBar = findViewById(R.id.toolbar);
+        }
+        View bottomBar = findViewById(R.id.bottomActionBar);
+        View scrollView = findViewById(R.id.scrollContent);
+        if (topBar != null || bottomBar != null || scrollView != null) {
+            WindowInsetsHelper.applyScreenInsets(this, topBar, bottomBar, scrollView);
+        }
     }
 
     @Override

@@ -75,6 +75,7 @@ public class AdminStaffAdapter extends RecyclerView.Adapter<AdminStaffAdapter.St
             String displayName = (account.getDisplayName() != null && !account.getDisplayName().trim().isEmpty())
                     ? account.getDisplayName()
                     : "—";
+            binding.tvStaffInitial.setText(UiFormatters.extractInitials(displayName));
             binding.tvStaffName.setText(displayName);
             binding.tvStaffEmail.setText(account.getEmail() != null ? account.getEmail() : "");
 

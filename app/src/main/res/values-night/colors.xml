@@ -1,41 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Flagship Dark Palette: Deep Obsidian Slate + Luminous Sky Teal + Mint Emerald -->
-    <color name="color_primary">#5BB5E5</color>
-    <color name="color_on_primary">#072030</color>
-    <color name="color_primary_container">#16364A</color>
-    <color name="color_on_primary_container">#CBEAFF</color>
+    <!-- Public Library Dark Theme: Midnight Obsidian + Periwinkle Sky + Luminous Teal -->
+    <color name="color_primary">#7CC4FA</color>
+    <color name="color_on_primary">#071D31</color>
+    <color name="color_primary_container">#16324E</color>
+    <color name="color_on_primary_container">#D5ECFF</color>
 
-    <color name="color_secondary">#4ECCA3</color>
-    <color name="color_on_secondary">#07281D</color>
-    <color name="color_secondary_container">#143B2E</color>
-    <color name="color_on_secondary_container">#B8F2DB</color>
+    <color name="color_secondary">#34D399</color>
+    <color name="color_on_secondary">#05281C</color>
+    <color name="color_secondary_container">#12392D</color>
+    <color name="color_on_secondary_container">#BCF5DF</color>
 
-    <color name="color_background">#0D1117</color>
-    <color name="color_surface">#161B22</color>
-    <color name="color_surface_variant">#1E2530</color>
-    <color name="color_outline">#2A3340</color>
-    <color name="color_divider">#232B37</color>
+    <!-- Elevated Midnight Indigo Hero Card in Dark Mode -->
+    <color name="hero_surface">#17263B</color>
+    <color name="hero_surface_border">#2A415E</color>
+    <color name="hero_on_surface">#F8FAFC</color>
+    <color name="hero_on_surface_muted">#A6BED9</color>
+    <color name="hero_pill_bg">#243A57</color>
+    <color name="hero_cta_bg">#7CC4FA</color>
+    <color name="hero_cta_fg">#071D31</color>
 
-    <color name="text_primary">#F1F5F9</color>
-    <color name="text_secondary">#94A3B8</color>
-    <color name="text_muted">#748399</color>
+    <color name="color_background">#0B1017</color>
+    <color name="color_surface">#131A24</color>
+    <color name="color_surface_variant">#1B2431</color>
+    <color name="color_outline">#293547</color>
+    <color name="color_divider">#222C3B</color>
 
-    <color name="status_success_bg">#133A27</color>
+    <color name="text_primary">#F3F4F6</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="text_muted">#748094</color>
+
+    <color name="status_success_bg">#113926</color>
     <color name="status_success_fg">#6EE7B7</color>
 
-    <color name="status_warning_bg">#3B2A10</color>
+    <color name="status_warning_bg">#3D2B0E</color>
     <color name="status_warning_fg">#FCD34D</color>
 
-    <color name="status_error_bg">#3F1518</color>
+    <color name="status_error_bg">#42161A</color>
     <color name="status_error_fg">#FCA5A5</color>
 
-    <color name="status_info_bg">#11324B</color>
+    <color name="status_info_bg">#11314B</color>
     <color name="status_info_fg">#7DD3FC</color>
 
-    <color name="status_neutral_bg">#26303E</color>
+    <color name="status_neutral_bg">#232E3D</color>
     <color name="status_neutral_fg">#CBD5E1</color>
 
-    <color name="sample_badge_bg">#2D1F4B</color>
-    <color name="sample_badge_fg">#C4B5FD</color>
+    <color name="sample_badge_bg">#432412</color>
+    <color name="sample_badge_fg">#FDBA74</color>
 </resources>

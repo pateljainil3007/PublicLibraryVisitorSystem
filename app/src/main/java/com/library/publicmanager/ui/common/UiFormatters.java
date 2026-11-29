@@ -32,22 +32,30 @@ public final class UiFormatters {
 
     public static String currencySymbolFromCode(String currencyCode) {
         if (currencyCode == null || currencyCode.trim().isEmpty()) {
+            return "₹";
+        }
+        String normalized = currencyCode.trim().toUpperCase(Locale.US);
+        if ("INR".equals(normalized)) {
+            return "₹";
+        }
+        if ("USD".equals(normalized)) {
             return "$";
         }
+        if ("EUR".equals(normalized)) {
+            return "€";
+        }
+        if ("GBP".equals(normalized)) {
+            return "£";
+        }
         try {
-            String symbol = Currency.getInstance(currencyCode.trim().toUpperCase(Locale.US))
-                    .getSymbol(Locale.US);
-            if ("USD".equalsIgnoreCase(currencyCode.trim())) {
-                return "$";
-            }
-            return symbol;
+            return Currency.getInstance(normalized).getSymbol(new Locale("en", "IN"));
         } catch (IllegalArgumentException ex) {
-            return "$";
+            return "₹";
         }
     }
 
     public static String formatMoney(double amount, String symbol) {
-        return String.format(Locale.US, "%s%.2f", symbol != null ? symbol : "$", amount);
+        return String.format(Locale.US, "%s%.2f", symbol != null ? symbol : "₹", amount);
     }
 
     public static String formatTimestamp(Timestamp timestamp) {
@@ -68,5 +76,21 @@ public final class UiFormatters {
         badge.setBackgroundResource(R.drawable.bg_badge);
         badge.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(context, bgColorRes)));
         badge.setTextColor(ContextCompat.getColor(context, fgColorRes));
+    }
+
+    public static String extractInitials(String fullName) {
+        if (fullName == null) {
+            return "?";
+        }
+        String[] parts = fullName.trim().split("\\s+");
+        if (parts.length == 0 || parts[0].isEmpty()) {
+            return "?";
+        }
+        if (parts.length == 1) {
+            return parts[0].substring(0, 1).toUpperCase(Locale.US);
+        }
+        String first = parts[0].substring(0, 1);
+        String last = parts[parts.length - 1].substring(0, 1);
+        return (first + last).toUpperCase(Locale.US);
     }
 }

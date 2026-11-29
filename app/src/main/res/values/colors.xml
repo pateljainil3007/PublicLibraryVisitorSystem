@@ -1,25 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Flagship Light Palette: Warm Editorial Alabaster + Deep Oxford Teal + Botanical Sage -->
-    <color name="color_primary">#123C56</color>
+    <!-- Public Library Light Theme: Warm Ivory Paper + Deep Indigo + Emerald Teal -->
+    <color name="color_primary">#163A5F</color>
     <color name="color_on_primary">#FFFFFF</color>
-    <color name="color_primary_container">#DCEBF5</color>
-    <color name="color_on_primary_container">#0A2738</color>
+    <color name="color_primary_container">#DCE8F6</color>
+    <color name="color_on_primary_container">#0D2640</color>
 
-    <color name="color_secondary">#1F6E58</color>
+    <color name="color_secondary">#0F766E</color>
     <color name="color_on_secondary">#FFFFFF</color>
-    <color name="color_secondary_container">#D8F0E7</color>
-    <color name="color_on_secondary_container">#0F3C2F</color>
+    <color name="color_secondary_container">#D0F4EE</color>
+    <color name="color_on_secondary_container">#084742</color>
 
-    <color name="color_background">#F6F7F9</color>
+    <!-- Rich contrast hero surface used for Dashboard Circulation Banner & Brand Header -->
+    <color name="hero_surface">#143556</color>
+    <color name="hero_surface_border">#234D77</color>
+    <color name="hero_on_surface">#FFFFFF</color>
+    <color name="hero_on_surface_muted">#C5D9EE</color>
+    <color name="hero_pill_bg">#224D78</color>
+    <color name="hero_cta_bg">#FFFFFF</color>
+    <color name="hero_cta_fg">#143556</color>
+
+    <color name="color_background">#FAF8F4</color>
     <color name="color_surface">#FFFFFF</color>
-    <color name="color_surface_variant">#EEF2F6</color>
-    <color name="color_outline">#E2E8F0</color>
-    <color name="color_divider">#E6EBF1</color>
+    <color name="color_surface_variant">#F2EEE6</color>
+    <color name="color_outline">#E4DEC9</color>
+    <color name="color_divider">#EAE4D7</color>
 
-    <color name="text_primary">#0F172A</color>
-    <color name="text_secondary">#475569</color>
-    <color name="text_muted">#64748B</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#4B5563</color>
+    <color name="text_muted">#6B7280</color>
 
     <color name="status_success_bg">#DCFCE7</color>
     <color name="status_success_fg">#14532D</color>
@@ -33,9 +42,9 @@
     <color name="status_info_bg">#E0F2FE</color>
     <color name="status_info_fg">#075985</color>
 
-    <color name="status_neutral_bg">#E2E8F0</color>
-    <color name="status_neutral_fg">#334155</color>
+    <color name="status_neutral_bg">#E7E5E4</color>
+    <color name="status_neutral_fg">#374151</color>
 
-    <color name="sample_badge_bg">#EDE9FE</color>
-    <color name="sample_badge_fg">#5B21B6</color>
+    <color name="sample_badge_bg">#FFEDD5</color>
+    <color name="sample_badge_fg">#9A3412</color>
 </resources>

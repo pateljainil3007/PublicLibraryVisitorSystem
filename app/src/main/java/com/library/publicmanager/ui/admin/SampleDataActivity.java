@@ -17,6 +17,7 @@ import com.library.publicmanager.data.model.StaffAccount;
 import com.library.publicmanager.databinding.ActivitySampleDataBinding;
 import com.library.publicmanager.ui.auth.AccessStatusActivity;
 import com.library.publicmanager.ui.auth.SignInActivity;
+import com.library.publicmanager.ui.common.WindowInsetsHelper;
 
 import java.util.Locale;
 
@@ -36,6 +37,12 @@ public class SampleDataActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivitySampleDataBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        WindowInsetsHelper.applyScreenInsets(
+                this,
+                binding.appBarLayout,
+                binding.bottomActionBar,
+                binding.scrollContent);
 
         binding.toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
         binding.toolbar.setNavigationOnClickListener(v -> finish());
@@ -85,10 +92,10 @@ public class SampleDataActivity extends AppCompatActivity {
 
     private void confirmSeed() {
         new AlertDialog.Builder(this)
-                .setTitle("Load Sample Demonstration Data?")
+                .setTitle("Add Sample Data?")
                 .setMessage("This adds missing fictional sample visitors, books, and loans tagged [SAMPLE]. Existing records will not be overwritten or duplicated.")
                 .setNegativeButton("Cancel", null)
-                .setPositiveButton("Load Sample Data", (dialog, which) -> runSeed())
+                .setPositiveButton("Add Sample Data", (dialog, which) -> runSeed())
                 .show();
     }
 
