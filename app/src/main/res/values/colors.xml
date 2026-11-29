@@ -1,26 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="color_primary">#1B4965</color>
+    <!-- Flagship Light Palette: Warm Editorial Alabaster + Deep Oxford Teal + Botanical Sage -->
+    <color name="color_primary">#123C56</color>
     <color name="color_on_primary">#FFFFFF</color>
-    <color name="color_primary_container">#D7EAF5</color>
-    <color name="color_on_primary_container">#0F2D40</color>
+    <color name="color_primary_container">#DCEBF5</color>
+    <color name="color_on_primary_container">#0A2738</color>
 
-    <color name="color_secondary">#2D6A4F</color>
+    <color name="color_secondary">#1F6E58</color>
     <color name="color_on_secondary">#FFFFFF</color>
-    <color name="color_secondary_container">#D8EFE3</color>
-    <color name="color_on_secondary_container">#143828</color>
+    <color name="color_secondary_container">#D8F0E7</color>
+    <color name="color_on_secondary_container">#0F3C2F</color>
 
-    <color name="color_background">#F6F8FA</color>
+    <color name="color_background">#F6F7F9</color>
     <color name="color_surface">#FFFFFF</color>
-    <color name="color_surface_variant">#EEF2F5</color>
-    <color name="color_outline">#CBD5E1</color>
+    <color name="color_surface_variant">#EEF2F6</color>
+    <color name="color_outline">#E2E8F0</color>
+    <color name="color_divider">#E6EBF1</color>
 
     <color name="text_primary">#0F172A</color>
     <color name="text_secondary">#475569</color>
     <color name="text_muted">#64748B</color>
 
     <color name="status_success_bg">#DCFCE7</color>
-    <color name="status_success_fg">#166534</color>
+    <color name="status_success_fg">#14532D</color>
 
     <color name="status_warning_bg">#FEF3C7</color>
     <color name="status_warning_fg">#92400E</color>
@@ -28,8 +30,8 @@
     <color name="status_error_bg">#FEE2E2</color>
     <color name="status_error_fg">#991B1B</color>
 
-    <color name="status_info_bg">#DBEAFE</color>
-    <color name="status_info_fg">#1E40AF</color>
+    <color name="status_info_bg">#E0F2FE</color>
+    <color name="status_info_fg">#075985</color>
 
     <color name="status_neutral_bg">#E2E8F0</color>
     <color name="status_neutral_fg">#334155</color>

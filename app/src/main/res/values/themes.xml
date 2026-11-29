@@ -1,26 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.PublicLibraryManager" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Theme.PublicLibraryManager" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/color_primary</item>
         <item name="colorOnPrimary">@color/color_on_primary</item>
         <item name="colorPrimaryContainer">@color/color_primary_container</item>
         <item name="colorOnPrimaryContainer">@color/color_on_primary_container</item>
+
         <item name="colorSecondary">@color/color_secondary</item>
         <item name="colorOnSecondary">@color/color_on_secondary</item>
         <item name="colorSecondaryContainer">@color/color_secondary_container</item>
         <item name="colorOnSecondaryContainer">@color/color_on_secondary_container</item>
+
         <item name="android:colorBackground">@color/color_background</item>
         <item name="colorSurface">@color/color_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorSurfaceVariant">@color/color_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainerHighest">@color/color_surface_variant</item>
         <item name="colorOutline">@color/color_outline</item>
-        <item name="android:statusBarColor">@color/color_primary</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorControlNormal">@color/text_primary</item>
+
+        <item name="android:statusBarColor">@color/color_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="textInputStyle">@style/LibraryTextInput</item>
+        <item name="materialButtonStyle">@style/LibraryPrimaryButton</item>
+        <item name="materialButtonOutlinedStyle">@style/LibraryOutlinedButton</item>
     </style>
 
     <style name="LibraryCard" parent="Widget.Material3.CardView.Outlined">
         <item name="cardBackgroundColor">@color/color_surface</item>
         <item name="strokeColor">@color/color_outline</item>
         <item name="strokeWidth">1dp</item>
-        <item name="cardCornerRadius">12dp</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <style name="LibraryTintedCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/color_surface_variant</item>
+        <item name="cardCornerRadius">14dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <style name="LibraryTextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxStrokeColor">@color/color_outline</item>
+    </style>
+
+    <style name="LibraryPrimaryButton" parent="Widget.Material3.Button">
+        <item name="cornerRadius">12dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="LibraryOutlinedButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">12dp</item>
+        <item name="strokeColor">@color/color_outline</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="LibraryToolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/color_surface</item>
+        <item name="titleTextColor">@color/text_primary</item>
+        <item name="subtitleTextColor">@color/text_secondary</item>
+        <item name="navigationIconTint">@color/text_primary</item>
     </style>
 </resources>

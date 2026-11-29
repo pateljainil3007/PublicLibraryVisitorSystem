@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:padding="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -31,6 +31,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
+                android:letterSpacing="0.04"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="3dp"
                 android:text="SAMPLE"
@@ -42,7 +43,8 @@
                 android:id="@+id/tvVisitorStatusBadge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="8dp"
+                android:letterSpacing="0.04"
+                android:paddingHorizontal="9dp"
                 android:paddingVertical="3dp"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -52,7 +54,7 @@
             android:id="@+id/tvVisitorContact"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="5dp"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
@@ -60,7 +62,7 @@
             android:id="@+id/tvVisitorDobAndAddress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
+            android:layout_marginTop="4dp"
             android:textColor="@color/text_muted"
             android:textSize="12sp" />
     </LinearLayout>

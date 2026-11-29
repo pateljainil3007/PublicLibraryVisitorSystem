@@ -25,6 +25,7 @@ import com.library.publicmanager.ui.admin.SampleDataActivity;
 import com.library.publicmanager.ui.auth.AccessStatusActivity;
 import com.library.publicmanager.ui.auth.SignInActivity;
 import com.library.publicmanager.ui.books.BooksFragment;
+import com.library.publicmanager.ui.common.ThemeManager;
 import com.library.publicmanager.ui.loans.LoansFragment;
 import com.library.publicmanager.ui.reports.ReportsFragment;
 import com.library.publicmanager.ui.visitors.VisitorsFragment;
@@ -70,9 +71,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupToolbarMenu() {
+        syncThemeToggleIcon();
         binding.toolbar.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.action_admin_approvals) {
+            if (id == R.id.action_toggle_theme) {
+                ThemeManager.toggleDarkMode(this);
+                syncThemeToggleIcon();
+                return true;
+            } else if (id == R.id.action_admin_approvals) {
                 startActivity(new Intent(this, AdminManagementActivity.class));
                 return true;
             } else if (id == R.id.action_lending_policy) {
@@ -89,6 +95,14 @@ public class MainActivity extends AppCompatActivity {
             }
             return false;
         });
+    }
+
+    private void syncThemeToggleIcon() {
+        MenuItem themeItem = binding.toolbar.getMenu().findItem(R.id.action_toggle_theme);
+        if (themeItem != null) {
+            themeItem.setIcon(ThemeManager.getToggleIconRes(this));
+            themeItem.setTitle(ThemeManager.isDarkModeActive(this) ? "Switch to light mode" : "Switch to dark mode");
+        }
     }
 
     private void setupBottomNavigation(Bundle savedInstanceState) {

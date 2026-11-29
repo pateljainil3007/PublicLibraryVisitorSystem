@@ -19,6 +19,7 @@ import com.library.publicmanager.data.model.StaffAccount;
 import com.library.publicmanager.data.model.UserRole;
 import com.library.publicmanager.databinding.ActivityAccessStatusBinding;
 import com.library.publicmanager.domain.AuthorizationEvaluator;
+import com.library.publicmanager.ui.common.ThemeManager;
 import com.library.publicmanager.ui.common.UiFormatters;
 import com.library.publicmanager.ui.main.MainActivity;
 
@@ -54,6 +55,10 @@ public class AccessStatusActivity extends AppCompatActivity {
                 user.getEmail() != null ? user.getEmail() : "",
                 UserRole.PENDING);
         renderStatus(initial);
+
+        binding.btnThemeToggle.setIconResource(ThemeManager.getToggleIconRes(this));
+        binding.btnThemeToggle.setText(ThemeManager.isDarkModeActive(this) ? "Light" : "Dark");
+        binding.btnThemeToggle.setOnClickListener(v -> ThemeManager.toggleDarkMode(this));
 
         binding.btnCopyUid.setOnClickListener(v -> copyUidToClipboard());
         binding.btnRefreshStatus.setOnClickListener(v -> refreshNow(user));

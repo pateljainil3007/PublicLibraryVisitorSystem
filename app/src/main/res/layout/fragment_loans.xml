@@ -17,7 +17,7 @@
             android:orientation="vertical"
             android:paddingHorizontal="16dp"
             android:paddingTop="12dp"
-            android:paddingBottom="8dp">
+            android:paddingBottom="10dp">
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
@@ -37,7 +37,7 @@
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
                 android:scrollbars="none">
 
                 <com.google.android.material.chip.ChipGroup
@@ -79,15 +79,20 @@
             </HorizontalScrollView>
         </LinearLayout>
 
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/color_divider" />
+
         <LinearLayout
             android:id="@+id/layoutLoansError"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="16dp"
-            android:background="@color/status_error_bg"
+            android:background="@drawable/bg_banner_error"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="10dp"
+            android:padding="12dp"
             android:visibility="gone">
 
             <TextView
@@ -131,8 +136,8 @@
             android:layout_weight="1"
             android:clipToPadding="false"
             android:paddingHorizontal="16dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="88dp" />
+            android:paddingTop="14dp"
+            android:paddingBottom="92dp" />
     </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -140,7 +145,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_margin="16dp"
+        android:layout_margin="18dp"
         android:contentDescription="Record New Loan"
         app:backgroundTint="@color/color_primary"
         app:srcCompat="@drawable/ic_add"

@@ -9,178 +9,207 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
         android:padding="20dp">
 
-        <com.google.android.material.card.MaterialCardView
-            style="@style/LibraryCard"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxWidth="480dp">
+            android:maxWidth="460dp"
+            android:orientation="vertical">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="24dp">
+                android:gravity="end">
 
-                <TextView
-                    android:id="@+id/tvStatusBadge"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnThemeToggle"
+                    style="@style/LibraryOutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="5dp"
-                    android:text="PENDING"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvStatusTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:text="Authorization Required"
-                    android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
+                    android:minHeight="40dp"
+                    android:paddingHorizontal="14dp"
+                    android:text="Dark"
                     android:textColor="@color/text_primary"
-                    android:textStyle="bold" />
+                    android:textSize="13sp"
+                    app:backgroundTint="@color/color_surface"
+                    app:cornerRadius="999dp"
+                    app:icon="@drawable/ic_dark_mode"
+                    app:iconPadding="6dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/text_primary" />
+            </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tvStatusMessage"
+            <com.google.android.material.card.MaterialCardView
+                style="@style/LibraryCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp">
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:lineSpacingExtra="3dp"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="15sp" />
+                    android:orientation="vertical"
+                    android:padding="24dp">
 
-                <!-- Account Details Card -->
-                <com.google.android.material.card.MaterialCardView
-                    style="@style/LibraryCard"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    app:cardBackgroundColor="@color/color_surface_variant">
+                    <TextView
+                        android:id="@+id/tvStatusBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.04"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="5dp"
+                        android:text="PENDING"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
 
-                    <LinearLayout
+                    <TextView
+                        android:id="@+id/tvStatusTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="14dp">
+                        android:layout_marginTop="14dp"
+                        android:text="Authorization Required"
+                        android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
+                        android:textColor="@color/text_primary"
+                        android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Account Details"
-                            android:textColor="@color/text_primary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvStatusMessage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="4dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="15sp" />
 
-                        <TextView
-                            android:id="@+id/tvStaffName"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:textColor="@color/text_primary" />
-
-                        <TextView
-                            android:id="@+id/tvStaffEmail"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:textColor="@color/text_secondary" />
-
-                        <TextView
-                            android:id="@+id/tvAccountStatusLine"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:textColor="@color/text_secondary" />
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/LibraryTintedCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
+                            android:orientation="vertical"
+                            android:padding="16dp">
 
                             <TextView
-                                android:id="@+id/tvAccountUid"
-                                android:layout_width="0dp"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:textColor="@color/text_muted"
-                                android:textSize="12sp" />
+                                android:text="Account Details"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
 
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/btnCopyUid"
-                                style="@style/Widget.Material3.Button.TextButton"
-                                android:layout_width="wrap_content"
+                            <TextView
+                                android:id="@+id/tvStaffName"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="Copy UID"
-                                android:textSize="12sp"
-                                app:icon="@drawable/ic_copy"
-                                app:iconSize="16dp" />
+                                android:layout_marginTop="8dp"
+                                android:textColor="@color/text_primary" />
+
+                            <TextView
+                                android:id="@+id/tvStaffEmail"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:textColor="@color/text_secondary" />
+
+                            <TextView
+                                android:id="@+id/tvAccountStatusLine"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:textColor="@color/text_secondary" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/tvAccountUid"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="12sp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnCopyUid"
+                                    style="@style/Widget.Material3.Button.TextButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Copy UID"
+                                    android:textSize="12sp"
+                                    app:icon="@drawable/ic_copy"
+                                    app:iconSize="16dp" />
+                            </LinearLayout>
                         </LinearLayout>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
+                    </com.google.android.material.card.MaterialCardView>
 
-                <!-- First-time setup card -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardFirstTimeSetup"
-                    style="@style/LibraryCard"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    app:cardBackgroundColor="@color/status_info_bg"
-                    app:strokeColor="@color/status_info_fg">
-
-                    <TextView
-                        android:id="@+id/tvFirstTimeSetup"
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardFirstTimeSetup"
+                        style="@style/LibraryCard"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        app:cardBackgroundColor="@color/status_info_bg"
+                        app:strokeColor="@color/status_info_bg">
+
+                        <TextView
+                            android:id="@+id/tvFirstTimeSetup"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineSpacingExtra="2dp"
+                            android:padding="14dp"
+                            android:textColor="@color/status_info_fg"
+                            android:textSize="12sp" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:id="@+id/tvStatusError"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_banner_error"
                         android:padding="12dp"
-                        android:textColor="@color/status_info_fg"
-                        android:textSize="12sp" />
-                </com.google.android.material.card.MaterialCardView>
+                        android:textColor="@color/status_error_fg"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
 
-                <TextView
-                    android:id="@+id/tvStatusError"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@color/status_error_bg"
-                    android:padding="10dp"
-                    android:textColor="@color/status_error_fg"
-                    android:textSize="13sp"
-                    android:visibility="gone" />
+                    <ProgressBar
+                        android:id="@+id/progressStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="14dp"
+                        android:visibility="gone" />
 
-                <ProgressBar
-                    android:id="@+id/progressStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="14dp"
-                    android:visibility="gone" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRefreshStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:minHeight="50dp"
+                        android:text="Check Authorization"
+                        app:icon="@drawable/ic_refresh" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnRefreshStatus"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:minHeight="48dp"
-                    android:text="Check Authorization"
-                    app:icon="@drawable/ic_refresh" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSignOutStatus"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:minHeight="48dp"
-                    android:text="@string/action_sign_out" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSignOutStatus"
+                        style="@style/LibraryOutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:minHeight="48dp"
+                        android:text="@string/action_sign_out" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

@@ -9,55 +9,64 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
-        <LinearLayout
+        <!-- Staff Welcome Card -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/LibraryCard"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="18dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvGreeting"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Welcome"
+                        android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+                        android:textColor="@color/text_primary"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvStaffEmailSubtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
 
                 <TextView
-                    android:id="@+id/tvGreeting"
-                    android:layout_width="match_parent"
+                    android:id="@+id/tvStaffRoleBadge"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Welcome"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-                    android:textColor="@color/text_primary"
+                    android:letterSpacing="0.04"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="5dp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvStaffEmailSubtitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvStaffRoleBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="5dp"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:id="@+id/tvSampleNoticeBanner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="@color/sample_badge_bg"
-            android:padding="10dp"
+            android:background="@drawable/bg_banner_sample"
+            android:padding="12dp"
             android:text="@string/sample_banner_notice"
             android:textColor="@color/sample_badge_fg"
             android:textSize="12sp"
@@ -68,10 +77,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="@color/status_error_bg"
+            android:background="@drawable/bg_banner_error"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="10dp"
+            android:padding="12dp"
             android:visibility="gone">
 
             <TextView
@@ -98,11 +107,11 @@
             android:layout_marginTop="12dp"
             android:visibility="gone" />
 
-        <!-- 2x2 Summary KPI Cards -->
+        <!-- 2x2 Summary KPI Grid -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="16dp"
             android:orientation="horizontal">
 
             <com.google.android.material.card.MaterialCardView
@@ -117,7 +126,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="14dp">
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="match_parent"
@@ -130,17 +139,18 @@
                         android:id="@+id/tvCountVisitors"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
+                        android:fontFeatureSettings="tnum"
                         android:text="0"
                         android:textColor="@color/color_primary"
-                        android:textSize="26sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvSubVisitors"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="3dp"
                         android:textColor="@color/text_muted"
                         android:textSize="11sp" />
                 </LinearLayout>
@@ -158,7 +168,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="14dp">
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="match_parent"
@@ -171,17 +181,18 @@
                         android:id="@+id/tvCountBooks"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
+                        android:fontFeatureSettings="tnum"
                         android:text="0"
                         android:textColor="@color/color_secondary"
-                        android:textSize="26sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvSubBooks"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="3dp"
                         android:textColor="@color/text_muted"
                         android:textSize="11sp" />
                 </LinearLayout>
@@ -206,7 +217,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="14dp">
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="match_parent"
@@ -219,16 +230,17 @@
                         android:id="@+id/tvCountActiveLoans"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
+                        android:fontFeatureSettings="tnum"
                         android:text="0"
                         android:textColor="@color/status_info_fg"
-                        android:textSize="26sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="3dp"
                         android:text="Active loans"
                         android:textColor="@color/text_muted"
                         android:textSize="11sp" />
@@ -247,7 +259,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="14dp">
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="match_parent"
@@ -260,16 +272,17 @@
                         android:id="@+id/tvCountOverdue"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
+                        android:fontFeatureSettings="tnum"
                         android:text="0"
                         android:textColor="@color/status_error_fg"
-                        android:textSize="26sp"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="3dp"
                         android:text="Past due date"
                         android:textColor="@color/text_muted"
                         android:textSize="11sp" />
@@ -281,8 +294,8 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="Quick Circulation Actions"
+            android:layout_marginTop="22dp"
+            android:text="Quick Circulation"
             android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
             android:textColor="@color/text_primary"
             android:textStyle="bold" />
@@ -299,7 +312,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:text="Check Out Book" />
+                android:text="Check Out Book"
+                app:icon="@drawable/ic_loans" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnQuickNewVisitor"
@@ -308,7 +322,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                android:text="Register Visitor" />
+                android:text="Register Visitor"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_visitors" />
         </LinearLayout>
 
         <LinearLayout
@@ -319,21 +335,23 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnQuickAddBook"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/LibraryOutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:text="Add Book" />
+                android:text="Add Book"
+                app:icon="@drawable/ic_books" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnQuickReports"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/LibraryOutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                android:text="View Reports" />
+                android:text="View Reports"
+                app:icon="@drawable/ic_reports" />
         </LinearLayout>
 
         <!-- Administrator-Only Card -->
@@ -342,7 +360,7 @@
             style="@style/LibraryCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="20dp"
             android:visibility="gone"
             app:strokeColor="@color/color_primary">
 
@@ -350,12 +368,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="18dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Administrator Management"
+                    android:text="Administrator Controls"
                     android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
                     android:textColor="@color/color_primary"
                     android:textStyle="bold" />
@@ -364,7 +382,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Only visible to administrators and enforced in Firestore Security Rules."
+                    android:text="Manage staff roles, lending rates, and demonstration records."
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
@@ -372,8 +390,9 @@
                     android:id="@+id/btnAdminApprovals"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="User Management" />
+                    android:layout_marginTop="14dp"
+                    android:text="User Management"
+                    app:icon="@drawable/ic_admin" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -383,7 +402,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAdminPolicy"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/LibraryOutlinedButton"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
@@ -392,7 +411,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAdminSampleData"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        style="@style/LibraryOutlinedButton"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
@@ -407,7 +426,7 @@
             android:id="@+id/tvOverdueHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="22dp"
             android:text="Overdue Loans Requiring Follow-Up"
             android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
             android:textColor="@color/text_primary"
@@ -417,9 +436,9 @@
             android:id="@+id/tvNoOverdue"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@color/status_success_bg"
-            android:padding="12dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_banner_success"
+            android:padding="14dp"
             android:text="No overdue loans at this time."
             android:textColor="@color/status_success_fg"
             android:textSize="13sp" />
@@ -428,7 +447,7 @@
             android:id="@+id/rvOverduePreview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:nestedScrollingEnabled="false" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

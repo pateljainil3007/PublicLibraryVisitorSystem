@@ -8,12 +8,15 @@
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
+        style="@style/LibraryToolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/color_primary"
-        app:navigationIconTint="@color/color_on_primary"
-        app:title="Record Book Checkout"
-        app:titleTextColor="@color/color_on_primary" />
+        app:title="Record Book Checkout" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/color_divider" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -29,7 +32,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="20dp">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -42,24 +45,24 @@
                     android:id="@+id/tvSelectedVisitor"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:background="@color/color_surface_variant"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_surface_panel"
                     android:padding="12dp"
                     android:text="No visitor selected"
                     android:textColor="@color/text_secondary" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSelectVisitor"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/LibraryOutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:text="Choose Active Visitor" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="16dp"
                     android:text="2. Available Book *"
                     android:textColor="@color/text_primary"
                     android:textStyle="bold" />
@@ -68,24 +71,24 @@
                     android:id="@+id/tvSelectedBook"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:background="@color/color_surface_variant"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_surface_panel"
                     android:padding="12dp"
                     android:text="No book selected"
                     android:textColor="@color/text_secondary" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSelectBook"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/LibraryOutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:text="Choose Available Book" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="16dp"
                     android:text="3. Loan Dates"
                     android:textColor="@color/text_primary"
                     android:textStyle="bold" />
@@ -93,7 +96,7 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="8dp"
                     android:orientation="horizontal">
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -133,8 +136,9 @@
                     android:id="@+id/tvCheckoutPolicySummary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@color/status_info_bg"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_banner_info"
+                    android:lineSpacingExtra="2dp"
                     android:padding="12dp"
                     android:textColor="@color/status_info_fg"
                     android:textSize="13sp" />
@@ -158,8 +162,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:background="@color/status_error_bg"
-                    android:padding="10dp"
+                    android:background="@drawable/bg_banner_error"
+                    android:padding="12dp"
                     android:textColor="@color/status_error_fg"
                     android:visibility="gone" />
 
@@ -176,7 +180,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:minHeight="48dp"
+                    android:minHeight="50dp"
                     android:text="Confirm Book Checkout" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

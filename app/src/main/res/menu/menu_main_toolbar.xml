@@ -2,6 +2,11 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_toggle_theme"
+        android:icon="@drawable/ic_dark_mode"
+        android:title="Toggle dark mode"
+        app:showAsAction="always" />
+    <item
         android:id="@+id/action_admin_approvals"
         android:icon="@drawable/ic_admin"
         android:title="@string/action_admin_approvals"

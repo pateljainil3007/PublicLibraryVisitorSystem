@@ -8,12 +8,15 @@
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
+        style="@style/LibraryToolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/color_primary"
-        app:navigationIconTint="@color/color_on_primary"
-        app:title="Add Book"
-        app:titleTextColor="@color/color_on_primary" />
+        app:title="Add Book" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/color_divider" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -29,7 +32,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="20dp">
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilTitle"
@@ -78,7 +81,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:hint="Category *">
+                    android:hint="Category *"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxStrokeColor="@color/color_outline">
 
                     <AutoCompleteTextView
                         android:id="@+id/actCategory"
@@ -168,8 +176,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:background="@color/status_error_bg"
-                    android:padding="10dp"
+                    android:background="@drawable/bg_banner_error"
+                    android:padding="12dp"
                     android:textColor="@color/status_error_fg"
                     android:visibility="gone" />
 
@@ -186,7 +194,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:minHeight="48dp"
+                    android:minHeight="50dp"
                     android:text="Save Book Record" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

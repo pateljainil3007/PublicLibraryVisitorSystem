@@ -8,13 +8,15 @@
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
+        style="@style/LibraryToolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/color_primary"
-        app:navigationIconTint="@color/color_on_primary"
-        app:subtitleTextColor="@color/color_primary_container"
-        app:title="User Management"
-        app:titleTextColor="@color/color_on_primary" />
+        app:title="User Management" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/color_divider" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -23,7 +25,7 @@
         android:orientation="vertical"
         android:paddingHorizontal="16dp"
         android:paddingTop="12dp"
-        android:paddingBottom="8dp">
+        android:paddingBottom="10dp">
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
@@ -43,7 +45,7 @@
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="8dp"
             android:scrollbars="none">
 
             <com.google.android.material.chip.ChipGroup
@@ -92,14 +94,19 @@
         </HorizontalScrollView>
     </LinearLayout>
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/color_divider" />
+
     <TextView
         android:id="@+id/tvAdminError"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="8dp"
-        android:background="@color/status_error_bg"
-        android:padding="10dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_banner_error"
+        android:padding="12dp"
         android:textColor="@color/status_error_fg"
         android:visibility="gone" />
 

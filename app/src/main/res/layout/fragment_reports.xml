@@ -8,7 +8,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -20,16 +20,17 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Library Circulation Reports"
+                android:text="Circulation Reports"
                 android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
                 android:textColor="@color/text_primary"
                 android:textStyle="bold" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnShareReport"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/LibraryOutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:minHeight="40dp"
                 android:text="Share" />
         </LinearLayout>
 
@@ -45,9 +46,9 @@
             android:id="@+id/tvReportsError"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:background="@color/status_error_bg"
-            android:padding="10dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_banner_error"
+            android:padding="12dp"
             android:textColor="@color/status_error_fg"
             android:visibility="gone" />
 
@@ -55,13 +56,13 @@
             style="@style/LibraryCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="14dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="18dp">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -75,8 +76,8 @@
                     android:id="@+id/tvCirculationMetrics"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:lineSpacingExtra="4dp"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="5dp"
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -92,7 +93,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="18dp">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -106,8 +107,8 @@
                     android:id="@+id/tvCatalogMetrics"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:lineSpacingExtra="4dp"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="5dp"
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -116,7 +117,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="20dp"
             android:text="Overdue Loans Watchlist"
             android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
             android:textColor="@color/text_primary"
@@ -126,15 +127,17 @@
             android:id="@+id/tvNoOverdueReport"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_banner_success"
+            android:padding="14dp"
             android:text="No overdue loans right now."
-            android:textColor="@color/text_muted" />
+            android:textColor="@color/status_success_fg" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvOverdueReport"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:nestedScrollingEnabled="false" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

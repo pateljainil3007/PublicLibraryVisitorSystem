@@ -8,12 +8,15 @@
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
+        style="@style/LibraryToolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/color_primary"
-        app:navigationIconTint="@color/color_on_primary"
-        app:title="Register Visitor"
-        app:titleTextColor="@color/color_on_primary" />
+        app:title="Register Visitor" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/color_divider" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -29,7 +32,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="20dp">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -51,7 +54,7 @@
                     android:id="@+id/tilFullName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="16dp"
                     android:hint="Full Name *">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -93,10 +96,10 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPickDob"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/LibraryOutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="6dp"
                     android:text="Pick Date of Birth" />
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -133,8 +136,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:background="@color/status_error_bg"
-                    android:padding="10dp"
+                    android:background="@drawable/bg_banner_error"
+                    android:padding="12dp"
                     android:textColor="@color/status_error_fg"
                     android:visibility="gone" />
 
@@ -151,7 +154,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:minHeight="48dp"
+                    android:minHeight="50dp"
                     android:text="Save Visitor Record" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

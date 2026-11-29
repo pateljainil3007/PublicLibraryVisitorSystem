@@ -8,12 +8,15 @@
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
+        style="@style/LibraryToolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/color_primary"
-        app:navigationIconTint="@color/color_on_primary"
-        app:title="Visitor Record"
-        app:titleTextColor="@color/color_on_primary" />
+        app:title="Visitor Record" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/color_divider" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -36,8 +39,9 @@
                 android:id="@+id/tvVisitorDetailError"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/status_error_bg"
-                android:padding="10dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_banner_error"
+                android:padding="12dp"
                 android:textColor="@color/status_error_fg"
                 android:visibility="gone" />
 
@@ -51,7 +55,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="18dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -73,6 +77,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="6dp"
+                            android:letterSpacing="0.04"
                             android:paddingHorizontal="8dp"
                             android:paddingVertical="3dp"
                             android:text="SAMPLE"
@@ -84,39 +89,48 @@
                             android:id="@+id/tvArchiveBadge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:paddingHorizontal="9dp"
-                            android:paddingVertical="3dp"
+                            android:letterSpacing="0.04"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
                             android:textSize="11sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvVisitorEmail"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textColor="@color/text_primary" />
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_surface_panel"
+                        android:orientation="vertical"
+                        android:padding="14dp">
 
-                    <TextView
-                        android:id="@+id/tvVisitorPhone"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textColor="@color/text_primary" />
+                        <TextView
+                            android:id="@+id/tvVisitorEmail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_primary" />
 
-                    <TextView
-                        android:id="@+id/tvVisitorDob"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textColor="@color/text_secondary" />
+                        <TextView
+                            android:id="@+id/tvVisitorPhone"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/text_primary" />
 
-                    <TextView
-                        android:id="@+id/tvVisitorAddress"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textColor="@color/text_secondary" />
+                        <TextView
+                            android:id="@+id/tvVisitorDob"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView
+                            android:id="@+id/tvVisitorAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -126,7 +140,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnEditVisitor"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            style="@style/LibraryOutlinedButton"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="6dp"
@@ -135,7 +149,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnArchiveVisitor"
-                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            style="@style/LibraryOutlinedButton"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="6dp"
@@ -155,7 +169,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="20dp"
                 android:text="Current Loans"
                 android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
                 android:textColor="@color/text_primary"
@@ -165,7 +179,7 @@
                 android:id="@+id/tvNoCurrentLoans"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
                 android:text="No currently borrowed books."
                 android:textColor="@color/text_muted" />
 
@@ -179,7 +193,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="18dp"
                 android:text="Previous Loans (Returned)"
                 android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
                 android:textColor="@color/text_primary"
@@ -189,7 +203,7 @@
                 android:id="@+id/tvNoPreviousLoans"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
                 android:text="No previous loan history."
                 android:textColor="@color/text_muted" />
 

@@ -20,6 +20,7 @@ import com.library.publicmanager.data.model.StaffAccount;
 import com.library.publicmanager.databinding.ActivitySignInBinding;
 import com.library.publicmanager.domain.AuthorizationEvaluator;
 import com.library.publicmanager.domain.InputValidators;
+import com.library.publicmanager.ui.common.ThemeManager;
 import com.library.publicmanager.ui.main.MainActivity;
 
 /**
@@ -38,6 +39,7 @@ public class SignInActivity extends AppCompatActivity {
         binding = ActivitySignInBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        setupThemeToggle();
         setupModeToggle();
         setupActions();
 
@@ -50,6 +52,20 @@ public class SignInActivity extends AppCompatActivity {
 
         authRepository = new AuthRepository();
         checkExistingSession();
+    }
+
+    private void setupThemeToggle() {
+        syncThemeButton();
+        binding.btnThemeToggle.setOnClickListener(v -> {
+            ThemeManager.toggleDarkMode(this);
+            syncThemeButton();
+        });
+    }
+
+    private void syncThemeButton() {
+        boolean isDark = ThemeManager.isDarkModeActive(this);
+        binding.btnThemeToggle.setIconResource(ThemeManager.getToggleIconRes(this));
+        binding.btnThemeToggle.setText(isDark ? "Light" : "Dark");
     }
 
     private void setupModeToggle() {
